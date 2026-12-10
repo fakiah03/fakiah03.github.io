@@ -4,37 +4,39 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 3. Scroll Progress Bar
+    // 3 & 4. Throttled Scroll Progress Bar & Active Navigation Link
     const progressBar = document.querySelector('.scroll-progress-bar');
-    window.addEventListener('scroll', () => {
-        const scrollTop = document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight;
-        const clientHeight = document.documentElement.clientHeight;
-        const scrolled = (scrollTop / (scrollHeight - clientHeight)) * 100;
-        progressBar.style.width = scrolled + '%';
-    });
-
-    // 4. Active Navigation Link
     const sections = document.querySelectorAll('#home, #about, #skills, #projects, #experience, #creative, #contact');
     const navLinks = document.querySelectorAll('.nav-links a');
+    let scrollTicking = false;
 
-    window.addEventListener('scroll', () => {
-        // Active link highlighting
+    function onScrollUpdate() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (progressBar && maxScroll > 0) {
+            progressBar.style.width = `${(scrollTop / maxScroll) * 100}%`;
+        }
+
         let current = '';
         sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (scrollY >= (sectionTop - 200)) {
+            if (scrollTop >= (section.offsetTop - 200)) {
                 current = section.getAttribute('id');
             }
         });
 
         navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
+            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
         });
-    });
+
+        scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(onScrollUpdate);
+        }
+    }, { passive: true });
 
     // 5. Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');

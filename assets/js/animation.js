@@ -14,13 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
         offset: 50
     });
 
-    // 2. Initialize Vanilla Tilt for 3D card effects
-    // Mostly handled by data-tilt attribute in HTML, but we can configure globally here
-    VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
-        max: 15,
-        speed: 400,
-        glare: true,
-        "max-glare": 0.2,
-        scale: 1.05
-    });
+    // 2. Initialize Vanilla Tilt only on larger feature cards (skip 30+ small skill cards to keep scrolling smooth)
+    const tiltTargets = document.querySelectorAll('.service-card[data-tilt], .project-card[data-tilt]');
+    if (tiltTargets.length > 0 && typeof VanillaTilt !== 'undefined') {
+        VanillaTilt.init(tiltTargets, {
+            max: 8,
+            speed: 400,
+            glare: false,
+            scale: 1.02
+        });
+    }
 });
