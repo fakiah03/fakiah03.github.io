@@ -109,6 +109,48 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 7b. Interactive UI/UX One-by-One Screenshot Gallery inside Project Modals
+    document.querySelectorAll('.ui-gallery').forEach(gallery => {
+        const slides = Array.from(gallery.querySelectorAll('.ui-slide'));
+        const thumbs = Array.from(gallery.querySelectorAll('.ui-thumb'));
+        const prevBtn = gallery.querySelector('.ui-prev');
+        const nextBtn = gallery.querySelector('.ui-next');
+        const counter = gallery.querySelector('.ui-counter');
+        const caption = gallery.querySelector('.ui-caption');
+        if (slides.length === 0) return;
+
+        let idx = 0;
+        function showSlide(n) {
+            idx = (n + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === idx));
+            if (counter) counter.textContent = `${idx + 1} / ${slides.length}`;
+            if (caption) caption.textContent = slides[idx].getAttribute('data-caption') || '';
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => showSlide(idx - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showSlide(idx + 1));
+        thumbs.forEach((thumb, i) => thumb.addEventListener('click', () => showSlide(i)));
+        showSlide(0);
+    });
+
+    // Keyboard navigation for active project modals (Esc, Left, Right)
+    document.addEventListener('keydown', (e) => {
+        const activeModal = document.querySelector('.modal-overlay.active');
+        if (!activeModal) return;
+        if (e.key === 'Escape') {
+            activeModal.classList.remove('active');
+            document.body.style.overflow = '';
+        } else if (e.key === 'ArrowRight') {
+            const next = activeModal.querySelector('.ui-next');
+            if (next) next.click();
+        } else if (e.key === 'ArrowLeft') {
+            const prev = activeModal.querySelector('.ui-prev');
+            if (prev) prev.click();
+        }
+    });
+
     // 8. Inject skill percentage labels to match clean progress bar rows
     document.querySelectorAll('.skill-card').forEach(card => {
         const bar = card.querySelector('.progress-bar');
