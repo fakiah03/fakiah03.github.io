@@ -741,6 +741,47 @@ button:focus-visible {
 /* Full-Width Split Editorial Project Carousel (nabvbl.my inspired) */
 .projects-showcase {
     position: relative;
+    padding: 0 3.75rem;
+}
+
+/* Floating Middle-Left & Middle-Right Circular Bubble Icon Arrows */
+.proj-bubble-btn {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #DDD6EC;
+    background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #F4EFFB 100%);
+    color: var(--ink-dark);
+    font-size: 1rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 24px rgba(107, 78, 155, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.proj-bubble-prev {
+    left: 0;
+}
+
+.proj-bubble-next {
+    right: 0;
+}
+
+.proj-bubble-btn:hover {
+    background: var(--accent-purple);
+    border-color: var(--accent-purple);
+    color: #FFFFFF;
+    transform: translateY(-50%) scale(1.08);
+    box-shadow: 0 12px 28px rgba(107, 78, 155, 0.32);
+}
+
+.proj-bubble-btn:active {
+    transform: translateY(-50%) scale(0.96);
 }
 
 .projects-grid {
@@ -960,40 +1001,14 @@ button:focus-visible {
 .cover-emerald { background: linear-gradient(135deg, #17362b, #2e7d5e); }
 .cover-rose    { background: linear-gradient(135deg, #3f1a28, #9b3d5c); }
 
-/* Editorial Carousel Bottom Navigation Bar (Left / Counter + Dots / Right) */
+/* Centered Counter & Progress Dots Bar */
 .projects-carousel-bar {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
+    margin-top: 2.25rem;
+    padding-top: 1.4rem;
     border-top: 1px solid var(--border-light);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.proj-nav-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.72rem 1.35rem;
-    border: 1px solid #CFCDE0;
-    border-radius: 2px;
-    background: #FFFFFF;
-    color: var(--ink-dark);
-    font-family: var(--font-body);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.proj-nav-btn:hover {
-    background: var(--ink-dark);
-    color: #FFFFFF;
-    border-color: var(--ink-dark);
+    justify-content: center;
 }
 
 .proj-nav-center {
@@ -1040,6 +1055,15 @@ button:focus-visible {
 }
 
 @media (max-width: 900px) {
+    .projects-showcase {
+        padding: 0 2.75rem;
+    }
+    .proj-bubble-btn {
+        width: 40px;
+        height: 40px;
+        top: 32%;
+        font-size: 0.9rem;
+    }
     .project-card {
         grid-template-columns: 1fr;
         min-height: 0;
@@ -1051,8 +1075,19 @@ button:focus-visible {
     .project-info {
         order: 2;
     }
-    .projects-carousel-bar {
-        justify-content: center;
+}
+
+@media (max-width: 576px) {
+    .projects-showcase {
+        padding: 0;
+    }
+    .proj-bubble-prev {
+        left: 0.4rem;
+        top: 110px;
+    }
+    .proj-bubble-next {
+        right: 0.4rem;
+        top: 110px;
     }
 }
 

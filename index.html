@@ -376,12 +376,41 @@
                 </div>
 
                 <div class="projects-showcase">
+                    <!-- Floating Middle-Left & Middle-Right Bubble Icon Arrows -->
+                    <button id="proj-prev" class="proj-bubble-btn proj-bubble-prev" type="button" aria-label="Previous project">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button id="proj-next" class="proj-bubble-btn proj-bubble-next" type="button" aria-label="Next project">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+
                     <div class="projects-grid">
-                    <!-- Project 01 (Featured) -->
-                    <article class="project-card project-card-featured glass-card" data-category="ai web">
+                    <!-- Project 01 (Featured: Enterprise CRM) -->
+                    <article class="project-card project-card-featured glass-card" data-category="crm">
                         <div class="project-img">
                             <span class="project-num" aria-hidden="true">01</span>
-                            <img src="assets/images/projects/paylens_ai.png" alt="PayLens AI Payroll Analytics dashboard screenshot">
+                            <img src="assets/images/projects/addar_crm_dashboard.png" alt="Enterprise CRM Operations &amp; Sales Analytics Dashboard (Demo Data)">
+                        </div>
+                        <div class="project-info">
+                            <h3>CRM Analytics &amp; Attribution System</h3>
+                            <p>Enterprise MySQL 8.0 CRM database, Python ETL migration scripts, multi-touch sales attribution, WhatsApp blasting segmentation, and automated follow-up workflows.</p>
+                            <div class="tech-tags">
+                                <span>MySQL 8</span>
+                                <span>Python ETL</span>
+                                <span>CRM Architecture</span>
+                                <span>Analytics</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-crm" type="button">View UI Screens (5)</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02 -->
+                    <article class="project-card glass-card" data-category="ai web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">02</span>
+                            <img src="assets/images/projects/paylens_ai.png" loading="lazy" alt="PayLens AI Payroll Analytics dashboard screenshot">
                         </div>
                         <div class="project-info">
                             <h3>PayLens AI — Payroll Analytics Platform</h3>
@@ -393,16 +422,16 @@
                                 <span>Forecasting</span>
                             </div>
                             <div class="project-links">
-                                <button class="btn-view-modal" data-modal="modal-paylens" type="button">View project</button>
+                                <button class="btn-view-modal" data-modal="modal-paylens" type="button">View UI Screens (4)</button>
                                 <a href="https://github.com/fakiah03/PayLens-AI-Payroll-Analytics-Platform.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 02 -->
+                    <!-- Project 03 -->
                     <article class="project-card glass-card" data-category="ai">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">02</span>
+                            <span class="project-num" aria-hidden="true">03</span>
                             <img src="assets/images/projects/phishguard_ai.png" loading="lazy" alt="PhishGuard AI Phishing Detection overview screenshot">
                         </div>
                         <div class="project-info">
@@ -421,10 +450,10 @@
                         </div>
                     </article>
 
-                    <!-- Project 03 -->
+                    <!-- Project 04 -->
                     <article class="project-card glass-card" data-category="web crm">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">03</span>
+                            <span class="project-num" aria-hidden="true">04</span>
                             <img src="assets/images/projects/the-rise-homepage.png" loading="lazy" alt="THE RISE BY ADDAR Luxury Homestay Booking Homepage UI">
                         </div>
                         <div class="project-info">
@@ -437,16 +466,16 @@
                                 <span>Billplz API</span>
                             </div>
                             <div class="project-links">
-                                <button class="btn-view-modal" data-modal="modal-therise" type="button">View details</button>
+                                <button class="btn-view-modal" data-modal="modal-therise" type="button">View UI Screens (7)</button>
                                 <a href="https://github.com/fakiah03/the-rise-by-addar.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 04 -->
+                    <!-- Project 05 -->
                     <article class="project-card glass-card" data-category="web">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">04</span>
+                            <span class="project-num" aria-hidden="true">05</span>
                             <img src="assets/images/projects/masmedparcel.png" loading="lazy" alt="MASMED Parcel Hub management system screenshot">
                         </div>
                         <div class="project-info">
@@ -464,10 +493,10 @@
                         </div>
                     </article>
 
-                    <!-- Project 05 -->
+                    <!-- Project 06 -->
                     <article class="project-card glass-card" data-category="web">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">05</span>
+                            <span class="project-num" aria-hidden="true">06</span>
                             <img src="assets/images/projects/dreambound.png" loading="lazy" alt="Online Bookstore System">
                         </div>
                         <div class="project-info">
@@ -486,10 +515,10 @@
                         </div>
                     </article>
 
-                    <!-- Project 06 -->
+                    <!-- Project 07 -->
                     <article class="project-card glass-card" data-category="ai">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">06</span>
+                            <span class="project-num" aria-hidden="true">07</span>
                             <img src="assets/images/projects/visual_crypto.png" loading="lazy" alt="Visual Cryptography in Python demo screenshot">
                         </div>
                         <div class="project-info">
@@ -501,16 +530,16 @@
                                 <span>Image Processing</span>
                             </div>
                             <div class="project-links">
-                                <button class="btn-view-modal" data-modal="modal-viscrypto" type="button">View details</button>
+                                <button class="btn-view-modal" data-modal="modal-viscrypto" type="button">View UI Screens (3)</button>
                                 <a href="https://github.com/fakiah03/visual-cryptography.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 07 -->
+                    <!-- Project 08 -->
                     <article class="project-card glass-card" data-category="apps">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">07</span>
+                            <span class="project-num" aria-hidden="true">08</span>
                             <img src="assets/images/projects/lunapet.png" loading="lazy" alt="LunaPet Desktop Virtual Cat Companion" style="object-fit: contain; padding: 0.75rem;">
                         </div>
                         <div class="project-info">
@@ -524,27 +553,6 @@
                             <div class="project-links">
                                 <button class="btn-view-modal" data-modal="modal-lunapet" type="button">View details</button>
                                 <a href="https://github.com/fakiah03/lunapet-desktop.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 08 -->
-                    <article class="project-card glass-card" data-category="crm">
-                        <div class="project-img">
-                            <span class="project-num" aria-hidden="true">08</span>
-                            <img src="assets/images/projects/addar_crm_dashboard.png" loading="lazy" alt="Enterprise CRM Operations &amp; Sales Analytics Dashboard (Demo Data)">
-                        </div>
-                        <div class="project-info">
-                            <h3>CRM Analytics &amp; Attribution System</h3>
-                            <p>Enterprise MySQL 8.0 CRM database, Python ETL migration scripts, multi-touch sales attribution, and Next.js CRM prototype.</p>
-                            <div class="tech-tags">
-                                <span>MySQL 8</span>
-                                <span>Python ETL</span>
-                                <span>Next.js</span>
-                                <span>TypeScript</span>
-                            </div>
-                            <div class="project-links">
-                                <button class="btn-view-modal" data-modal="modal-crm" type="button">View details</button>
                             </div>
                         </div>
                     </article>
@@ -723,20 +731,12 @@
                     </article>
                     </div>
 
-                    <!-- Left / Right Editorial Carousel Navigation -->
-                    <div class="projects-carousel-bar" aria-label="Project carousel navigation">
-                        <button id="proj-prev" class="proj-nav-btn" type="button" aria-label="Previous project">
-                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                            <span>Previous</span>
-                        </button>
+                    <!-- Centered Counter & Progress Dots -->
+                    <div class="projects-carousel-bar" aria-label="Project progress indicator">
                         <div class="proj-nav-center">
                             <span id="proj-counter" class="proj-counter">01 / 16</span>
                             <div id="proj-dots" class="proj-dots" role="tablist" aria-label="Select project"></div>
                         </div>
-                        <button id="proj-next" class="proj-nav-btn proj-nav-next" type="button" aria-label="Next project">
-                            <span>Next Project</span>
-                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                        </button>
                     </div>
                 </div>
             </div>
