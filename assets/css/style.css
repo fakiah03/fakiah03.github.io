@@ -840,6 +840,44 @@ main section[id] {
     object-position: top;
 }
 
+.project-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.project-cover i {
+    font-size: 2.8rem;
+    color: rgba(255, 255, 255, 0.92);
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+}
+
+.project-cover span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+}
+
+.cover-violet  { background: radial-gradient(circle at 30% 25%, #7c3aed, #2e1065 75%); }
+.cover-amber   { background: radial-gradient(circle at 30% 25%, #d97706, #451a03 75%); }
+.cover-cyan    { background: radial-gradient(circle at 30% 25%, #0284c7, #082f49 75%); }
+.cover-indigo  { background: radial-gradient(circle at 30% 25%, #4f46e5, #1e1b4b 75%); }
+.cover-blue    { background: radial-gradient(circle at 30% 25%, #2563eb, #172554 75%); }
+.cover-emerald { background: radial-gradient(circle at 30% 25%, #059669, #022c22 75%); }
+.cover-rose    { background: radial-gradient(circle at 30% 25%, #e11d48, #4c0519 75%); }
+
+.project-card.is-hidden {
+    display: none;
+}
+
 .project-card-featured .project-img img {
     object-fit: contain;
     object-position: center;

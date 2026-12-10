@@ -336,36 +336,115 @@
                     <div class="section-divider"></div>
                 </div>
 
+                <!-- Project Category Filters -->
+                <div class="filter-btns project-filter-btns" role="group" aria-label="Filter projects by category">
+                    <button class="filter-btn active" type="button" data-project-filter="all">All (16)</button>
+                    <button class="filter-btn" type="button" data-project-filter="ai">AI &amp; Security</button>
+                    <button class="filter-btn" type="button" data-project-filter="web">Full-Stack Web</button>
+                    <button class="filter-btn" type="button" data-project-filter="crm">CRM &amp; Automation</button>
+                    <button class="filter-btn" type="button" data-project-filter="apps">Desktop &amp; Apps</button>
+                </div>
+
                 <div class="projects-grid">
-                    <article class="project-card project-card-featured glass-card">
+                    <!-- Project 01 (Featured) -->
+                    <article class="project-card project-card-featured glass-card" data-category="ai web">
                         <div class="project-img">
                             <span class="project-num" aria-hidden="true">01</span>
-                            <img src="assets/images/projects/masmedparcel.png" alt="MASMED Parcel Hub management system screenshot">
+                            <img src="assets/images/projects/paylens_ai.png" alt="PayLens AI Payroll Analytics dashboard screenshot">
                         </div>
                         <div class="project-info">
-                            <h3>MASMED Parcel Hub Management</h3>
-                            <p>A parcel management system for logging arrivals, tracking status, and recording student pickups.</p>
+                            <h3>PayLens AI — Payroll Analytics Platform</h3>
+                            <p>Intelligent payroll automation &amp; analytics platform featuring machine learning anomaly detection, time-series financial forecasting, and privacy-preserving AI.</p>
                             <div class="tech-tags">
-                                <span>PHP</span>
-                                <span>MySQL</span>
-                                <span>JS</span>
+                                <span>Python</span>
+                                <span>Machine Learning</span>
+                                <span>Full-Stack</span>
+                                <span>Forecasting</span>
                             </div>
                             <div class="project-links">
-                                <button class="btn-view-modal" data-modal="modal-parcel" type="button">View project</button>
-                                <a href="https://github.com/fakiah03/masmed_parcel_hub.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                <button class="btn-view-modal" data-modal="modal-paylens" type="button">View project</button>
+                                <a href="https://github.com/fakiah03/PayLens-AI-Payroll-Analytics-Platform.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 2 -->
-                    <article class="project-card glass-card">
+                    <!-- Project 02 -->
+                    <article class="project-card glass-card" data-category="ai">
                         <div class="project-img">
                             <span class="project-num" aria-hidden="true">02</span>
+                            <img src="assets/images/projects/phishguard_ai.png" loading="lazy" alt="PhishGuard AI Phishing Detection overview screenshot">
+                        </div>
+                        <div class="project-info">
+                            <h3>PhishGuard AI — Phishing Detection</h3>
+                            <p>Machine-learning powered cybersecurity web app that analyzes URLs and suspicious patterns to detect phishing attacks in real time.</p>
+                            <div class="tech-tags">
+                                <span>Python</span>
+                                <span>ML</span>
+                                <span>Cybersecurity</span>
+                                <span>Web App</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-phishguard" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/PhishGuard-AI-Phishing-Detection-System.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03 -->
+                    <article class="project-card glass-card" data-category="web crm">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">03</span>
+                            <div class="project-cover cover-amber">
+                                <i class="fa-solid fa-hotel" aria-hidden="true"></i>
+                                <span>THE RISE BY ADDAR</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>THE RISE BY ADDAR — Homestay Booking</h3>
+                            <p>Luxury homestay booking &amp; operations platform with dynamic date selection, pricing rules, and ToyyibPay / Billplz payment gateway integration.</p>
+                            <div class="tech-tags">
+                                <span>PHP 8+</span>
+                                <span>MySQL</span>
+                                <span>ToyyibPay API</span>
+                                <span>Billplz API</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-therise" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/the-rise-by-addar.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">04</span>
+                            <img src="assets/images/projects/masmedparcel.png" loading="lazy" alt="MASMED Parcel Hub management system screenshot">
+                        </div>
+                        <div class="project-info">
+                            <h3>MASMED Parcel Hub Management</h3>
+                            <p>A parcel management system for logging arrivals, tracking status, and recording student pickups efficiently.</p>
+                            <div class="tech-tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-parcel" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/masmed_parcel_hub.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 05 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">05</span>
                             <img src="assets/images/projects/dreambound.png" loading="lazy" alt="Online Bookstore System">
                         </div>
                         <div class="project-info">
-                            <h3>DreamBoundBookstore System</h3>
-                            <p>E-commerce platform with a modern UI, shopping cart, and admin panel.</p>
+                            <h3>DreamBound Bookstore System</h3>
+                            <p>E-commerce platform with a modern UI, shopping cart, customer order tracking, and admin analytics panel.</p>
                             <div class="tech-tags">
                                 <span>PHP</span>
                                 <span>MySQL</span>
@@ -374,49 +453,252 @@
                             </div>
                             <div class="project-links">
                                 <button class="btn-view-modal" data-modal="modal-bookstore" type="button">View details</button>
-                                <a href="https://github.com/fakiah03/DreamBoundBookStrore_System.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                <a href="https://github.com/fakiah03/DreamBoundBookStrore_System.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 3 -->
-                    <article class="project-card glass-card">
+                    <!-- Project 06 -->
+                    <article class="project-card glass-card" data-category="ai">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">03</span>
+                            <span class="project-num" aria-hidden="true">06</span>
+                            <img src="assets/images/projects/visual_crypto.png" loading="lazy" alt="Visual Cryptography in Python demo screenshot">
+                        </div>
+                        <div class="project-info">
+                            <h3>Visual Cryptography in Python</h3>
+                            <p>Cryptographic tool that splits secret images, text, or QR codes into visual shares that only reveal the message when overlaid.</p>
+                            <div class="tech-tags">
+                                <span>Python</span>
+                                <span>Cryptography</span>
+                                <span>Image Processing</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-viscrypto" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/visual-cryptography.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 07 -->
+                    <article class="project-card glass-card" data-category="apps">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">07</span>
+                            <img src="assets/images/projects/lunapet.png" loading="lazy" alt="LunaPet Desktop Virtual Cat Companion" style="object-fit: contain; padding: 0.75rem;">
+                        </div>
+                        <div class="project-info">
+                            <h3>LunaPet — Desktop Virtual Cat</h3>
+                            <p>Cozy pastel-purple pixel-art virtual cat desktop app for Windows with break &amp; hydration reminders, animations, and unlockable accessories.</p>
+                            <div class="tech-tags">
+                                <span>Python</span>
+                                <span>PySide6</span>
+                                <span>Windows App</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-lunapet" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/lunapet-desktop.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 08 -->
+                    <article class="project-card glass-card" data-category="crm">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">08</span>
+                            <div class="project-cover cover-violet">
+                                <i class="fa-solid fa-database" aria-hidden="true"></i>
+                                <span>CRM ANALYTICS &amp; ETL</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>CRM Analytics &amp; Attribution System</h3>
+                            <p>Enterprise MySQL 8.0 CRM database, Python ETL migration scripts, multi-touch sales attribution, and Next.js CRM prototype.</p>
+                            <div class="tech-tags">
+                                <span>MySQL 8</span>
+                                <span>Python ETL</span>
+                                <span>Next.js</span>
+                                <span>TypeScript</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-crm" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 09 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">09</span>
                             <img src="assets/images/projects/flashcard.png" loading="lazy" alt="English Flashcard Website">
                         </div>
                         <div class="project-info">
                             <h3>English Flashcard Website</h3>
-                            <p>A Web application for learning English vocabulary through interactive flashcards.</p>
+                            <p>Web application for learning English vocabulary through interactive flashcards, duplicate detection, and spaced repetition.</p>
                             <div class="tech-tags">
                                 <span>PHP</span>
-                                <span>Java</span>
                                 <span>MySQL</span>
+                                <span>Bootstrap 5</span>
                             </div>
                             <div class="project-links">
                                 <button class="btn-view-modal" data-modal="modal-flashcard" type="button">View details</button>
-                                <a href="https://github.com/fakiah03/English-Flashcard.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                                <a href="https://github.com/fakiah03/English-Flashcard.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Project 4 -->
-                    <article class="project-card glass-card">
+                    <!-- Project 10 -->
+                    <article class="project-card glass-card" data-category="ai web">
                         <div class="project-img">
-                            <span class="project-num" aria-hidden="true">04</span>
+                            <span class="project-num" aria-hidden="true">10</span>
                             <img src="assets/images/projects/todo_app.png" loading="lazy" alt="TaskMaster To-Do App">
                         </div>
                         <div class="project-info">
-                            <h3>TaskMaster - AI To-Do App</h3>
-                            <p>An AI-generated productivity app with authentication, CRUD tasks, search, and filtering.</p>
+                            <h3>TaskMaster — AI To-Do App</h3>
+                            <p>Full-stack productivity app with user authentication, CRUD tasks, search, status/priority filtering, and dark mode.</p>
                             <div class="tech-tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
                                 <span>JavaScript</span>
-                                <span>AI Generated</span>
-                                <span>HTML/CSS</span>
+                                <span>AI Assisted</span>
                             </div>
                             <div class="project-links">
                                 <button class="btn-view-modal" data-modal="modal-todo" type="button">View details</button>
                                 <a href="https://github.com/fakiah03/todo-app.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 11 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">11</span>
+                            <div class="project-cover cover-cyan">
+                                <i class="fa-solid fa-hospital" aria-hidden="true"></i>
+                                <span>MEDICARE HMS</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>MediCare Hospital Management</h3>
+                            <p>Complete hospital operations system managing patients, doctor schedules, appointments, medical records, and role-based dashboards.</p>
+                            <div class="tech-tags">
+                                <span>PHP 8+</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap 5</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-hospital" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 12 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">12</span>
+                            <div class="project-cover cover-indigo">
+                                <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+                                <span>SMARTLIB SYSTEM</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>SmartLib — Library Management</h3>
+                            <p>Modern library system for cataloging books, tracking loans and returns, member management, and overdue fine calculations.</p>
+                            <div class="tech-tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap 5</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-library" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 13 -->
+                    <article class="project-card glass-card" data-category="crm">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">13</span>
+                            <div class="project-cover cover-blue">
+                                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+                                <span>FTB FOLLOWUP ENGINE</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Addar Followup FTB Automation</h3>
+                            <p>Automated First-Time Buyer (FTB) tracking &amp; follow-up engine powered by Google Apps Script, Google Sheets, and Telegram Bot alerts.</p>
+                            <div class="tech-tags">
+                                <span>Apps Script</span>
+                                <span>Google Sheets</span>
+                                <span>Telegram Bot</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-ftb" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 14 -->
+                    <article class="project-card glass-card" data-category="apps web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">14</span>
+                            <div class="project-cover cover-emerald">
+                                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                                <span>MAKANBIJAK</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>MakanBijak — Meal &amp; Budget Planner</h3>
+                            <p>Smart meal planning, grocery list, expense tracking, and interactive cooking mode web app backed by Supabase.</p>
+                            <div class="tech-tags">
+                                <span>JavaScript</span>
+                                <span>Supabase</span>
+                                <span>HTML/CSS</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-makanbijak" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 15 -->
+                    <article class="project-card glass-card" data-category="apps">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">15</span>
+                            <img src="assets/images/projects/savepaws.jpg" loading="lazy" alt="SavePaws Personal Savings Goal Tracker">
+                        </div>
+                        <div class="project-info">
+                            <h3>SavePaws — Savings Goal Tracker</h3>
+                            <p>Minimalist, privacy-first personal savings goal tracker with milestone achievements, activity logs, and local browser persistence.</p>
+                            <div class="tech-tags">
+                                <span>JavaScript</span>
+                                <span>LocalStorage</span>
+                                <span>UI/UX</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-savepaws" type="button">View details</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 16 -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-img">
+                            <span class="project-num" aria-hidden="true">16</span>
+                            <div class="project-cover cover-rose">
+                                <i class="fa-solid fa-burger" aria-hidden="true"></i>
+                                <span>FOOD ORDERING</span>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Food Ordering Web System</h3>
+                            <p>Online food ordering platform with menu browsing, shopping cart, checkout flow, customer dashboard, and admin order controls.</p>
+                            <div class="tech-tags">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>HTML/CSS</span>
+                            </div>
+                            <div class="project-links">
+                                <button class="btn-view-modal" data-modal="modal-food" type="button">View details</button>
                             </div>
                         </div>
                     </article>
@@ -545,6 +827,340 @@
                             <p>Built with AI assistance, focusing on modern UI/UX design patterns, responsive layouts, and clean state management using Vanilla JavaScript without external framework overhead.</p>
                             <div class="mt-4">
                                 <a href="https://github.com/fakiah03/todo-app.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository on GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PayLens AI Modal -->
+        <div class="modal-overlay" id="modal-paylens">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <img src="assets/images/projects/paylens_ai.png" alt="PayLens AI Payroll Analytics Platform">
+                    <h2 class="modal-title">PayLens AI — Payroll Analytics &amp; Automation</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Automated payroll analytics &amp; statutory calculations</li>
+                                <li>Machine Learning anomaly detection for payroll audits</li>
+                                <li>Time-series financial forecasting dashboard</li>
+                                <li>Privacy-preserving AI assistant &amp; enterprise security</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>Python</span> <span>Machine Learning</span> <span>Full-Stack</span> <span>Time-Series Forecasting</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/fakiah03/PayLens-AI-Payroll-Analytics-Platform.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PhishGuard AI Modal -->
+        <div class="modal-overlay" id="modal-phishguard">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <img src="assets/images/projects/phishguard_ai.png" alt="PhishGuard AI Phishing Detection">
+                    <h2 class="modal-title">PhishGuard AI — Phishing Detection System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Real-time phishing URL classification using ML models</li>
+                                <li>Feature extraction &amp; threat risk scoring</li>
+                                <li>Clean security overview &amp; scan history dashboard</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>Python</span> <span>Scikit-Learn / ML</span> <span>Flask</span> <span>Cybersecurity</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/fakiah03/PhishGuard-AI-Phishing-Detection-System.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THE RISE BY ADDAR Modal -->
+        <div class="modal-overlay" id="modal-therise">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">THE RISE BY ADDAR — Homestay Booking System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Interactive guest booking widget with dynamic dates &amp; capacity</li>
+                                <li>Integrated local payment gateways (ToyyibPay &amp; Billplz APIs)</li>
+                                <li>Admin dashboard for reservations, pricing, and operations</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>PHP 8+</span> <span>MySQL</span> <span>ToyyibPay API</span> <span>Billplz API</span> <span>JavaScript</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/fakiah03/the-rise-by-addar.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Cryptography Modal -->
+        <div class="modal-overlay" id="modal-viscrypto">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <img src="assets/images/projects/visual_crypto.png" alt="Visual Cryptography in Python">
+                    <h2 class="modal-title">Visual Cryptography in Python</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Encrypts images, secret text, or QR codes into visual shares</li>
+                                <li>Decrypts by stacking/overlaying shares without complex keys</li>
+                                <li>Interactive Python GUI for instant share generation</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>Python</span> <span>Cryptography</span> <span>Pillow / Image Processing</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/fakiah03/visual-cryptography.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LunaPet Modal -->
+        <div class="modal-overlay" id="modal-lunapet">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <img src="assets/images/projects/lunapet.png" alt="LunaPet Desktop Companion" style="max-height: 220px; object-fit: contain;">
+                    <h2 class="modal-title">LunaPet — Desktop Virtual Cat Companion</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Interactive pixel-art cat that walks &amp; plays on Windows desktop</li>
+                                <li>Gentle study/coding motivation, break &amp; hydration reminders</li>
+                                <li>Unlockable pixel accessories &amp; standalone Windows installer</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>Python</span> <span>PySide6</span> <span>Pixel Art</span> <span>Windows Executable</span>
+                            </div>
+                            <div class="mt-4">
+                                <a href="https://github.com/fakiah03/lunapet-desktop.git" target="_blank" class="btn btn-primary"><i class="fa-brands fa-github"></i> View Repository</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRM Analytics Modal -->
+        <div class="modal-overlay" id="modal-crm">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">CRM Analytics &amp; Attribution Database System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Enterprise MySQL 8.0 schema for customer profiling &amp; orders</li>
+                                <li>Python ETL scripts migrating legacy Excel &amp; DigitalOcean data</li>
+                                <li>WhatsApp blasting metrics &amp; multi-touch sales attribution</li>
+                                <li>Interactive Next.js + TypeScript CRM interface prototype</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>MySQL 8.0</span> <span>Python ETL</span> <span>DigitalOcean</span> <span>Next.js</span> <span>TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MediCare Hospital Modal -->
+        <div class="modal-overlay" id="modal-hospital">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">MediCare — Hospital Management System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Role-based portals for Admin, Doctors, and Patients</li>
+                                <li>Appointment booking, patient records, and REST API endpoints</li>
+                                <li>Clean responsive Bootstrap 5 interface</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>PHP 8+</span> <span>MySQL</span> <span>Bootstrap 5</span> <span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SmartLib Modal -->
+        <div class="modal-overlay" id="modal-library">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">SmartLib — Modern Library Management System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Book inventory, category search, and availability tracking</li>
+                                <li>Borrowing, returns, member management, and fine calculations</li>
+                                <li>Structured MVC controllers &amp; MySQL relational schema</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>PHP</span> <span>MySQL</span> <span>Bootstrap 5.3</span> <span>JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Addar Followup FTB Modal -->
+        <div class="modal-overlay" id="modal-ftb">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">Addar Followup FTB Automation System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Automated First-Time Buyer (FTB) tracking bound to Google Sheets</li>
+                                <li>Scheduled follow-up engine with Malaysia timezone (Asia/Kuala_Lumpur)</li>
+                                <li>Mobile-friendly dashboard &amp; automated Telegram Bot notifications</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>Google Apps Script</span> <span>Google Sheets API</span> <span>Telegram Bot</span> <span>HTML/JS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MakanBijak Modal -->
+        <div class="modal-overlay" id="modal-makanbijak">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">MakanBijak — Smart Meal &amp; Budget Planner</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Weekly meal planner with interactive step-by-step Cooking Mode</li>
+                                <li>Automated grocery list generation &amp; monthly budget tracking</li>
+                                <li>Expense analytics backed by Supabase</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>HTML5</span> <span>CSS3</span> <span>JavaScript</span> <span>Supabase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SavePaws Modal -->
+        <div class="modal-overlay" id="modal-savepaws">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <img src="assets/images/projects/savepaws.jpg" alt="SavePaws Savings Tracker" style="max-height: 220px; object-fit: contain;">
+                    <h2 class="modal-title">SavePaws — Personal Savings Goal Tracker</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Custom savings goals with visual progress tracking</li>
+                                <li>Gamified milestone achievements &amp; deposit activity history</li>
+                                <li>100% privacy-first offline storage via browser LocalStorage</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>HTML5</span> <span>CSS3</span> <span>Vanilla JavaScript</span> <span>LocalStorage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Ordering Modal -->
+        <div class="modal-overlay" id="modal-food">
+            <div class="modal-content glass-card">
+                <button class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+                <div class="modal-body">
+                    <h2 class="modal-title">Food Ordering Web System</h2>
+                    <div class="modal-grid">
+                        <div class="modal-col">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Interactive menu browsing with detailed food item views</li>
+                                <li>Full shopping cart, checkout pipeline, and user authentication</li>
+                                <li>Customer order dashboard &amp; admin management controls</li>
+                            </ul>
+                        </div>
+                        <div class="modal-col">
+                            <h3>Tech Stack</h3>
+                            <div class="tech-tags">
+                                <span>PHP</span> <span>MySQL</span> <span>HTML5</span> <span>CSS3</span>
                             </div>
                         </div>
                     </div>

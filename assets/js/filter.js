@@ -3,6 +3,26 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Project Category Filtering
+    const projectFilterBtns = document.querySelectorAll('[data-project-filter]');
+    const projectCards = document.querySelectorAll('.projects-grid .project-card');
+
+    if (projectFilterBtns.length > 0 && projectCards.length > 0) {
+        projectFilterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                projectFilterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-project-filter');
+                projectCards.forEach((card) => {
+                    const categories = (card.getAttribute('data-category') || '').split(/\s+/);
+                    const matches = filter === 'all' || categories.includes(filter);
+                    card.classList.toggle('is-hidden', !matches);
+                });
+            });
+        });
+    }
+
     // All Posters Gallery Modal
     const galleryModal = document.getElementById('gallery-modal');
     const viewAllBtn = document.getElementById('view-all-posters-btn');
