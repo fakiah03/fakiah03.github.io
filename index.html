@@ -14,7 +14,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -29,53 +29,38 @@
 </head>
 <body class="dark-theme">
 
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+    <!-- Interactive Floating Bubbles Background -->
+    <canvas id="bubbles-canvas" class="bubbles-canvas" aria-hidden="true"></canvas>
+
+    <!-- Accessible Bubble Motion Toggle -->
+    <button id="bubbles-toggle" class="bubbles-toggle" type="button" aria-label="Pause floating bubbles animation">
+        <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        <span>Pause Bubbles</span>
+    </button>
 
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress-bar"></div>
 
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
-
-    <!-- Loading Screen -->
-    <div class="loader">
-        <div class="loader-content">
-            <span class="loader-logo">F.</span>
-            <div class="loading-bar">
-                <div class="loading-progress"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- Header / Navbar -->
     <header class="header">
-        <nav class="navbar container">
-            <a href="#" class="logo">Siti Norufakiah Adnan<span>.</span></a>
-            
-            <ul class="nav-links">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a href="#home" class="logo" aria-label="Fakiah, home"><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span> Fakiah</a>
+            <ul class="nav-links" id="main-nav">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#creative">Creative</a></li>
                 <li><a href="#experience">Experience</a></li>
-                <li><a href="#education">Education</a></li>
+                <li><a href="#creative">Creative</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-
             <div class="nav-actions">
-                <a href="assets/downloads/resume.pdf" download class="btn-resume">Resume</a>
-                <!-- Dark Mode Toggle hidden since we are strictly dark theme, but kept for UI completeness -->
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
+                <a href="#contact" class="btn-resume">Get in touch <span aria-hidden="true">&#8599;</span></a>
+                <button class="hamburger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
                 </button>
-                <div class="hamburger">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </div>
             </div>
         </nav>
     </header>
@@ -84,69 +69,65 @@
         <!-- Hero Section -->
         <section id="home" class="hero">
             <div class="container hero-container">
-                <div class="hero-content" data-aos="fade-right" data-aos-duration="1200">
-                    <h3 class="hero-subtitle">Hi, I'm <span class="accent-text">Fakiah</span></h3>
-                    <h1 class="hero-title">
-                        <span class="typed-text"></span><span class="cursor">&nbsp;</span>
-                    </h1>
-                    <p class="hero-desc">
-                        Passionate Software Developer & Data Analyst with industry experience in database architecture, ETL pipelines, and full-stack web applications. Open to full-time career opportunities.
-                    </p>
-                    
+                <div class="hero-content">
+                    <p class="hero-subtitle">Software Developer</p>
+                    <h1 class="hero-title">Hi, I’m <span>Fakiah.</span></h1>
+                    <p class="hero-tagline">I build web apps and automate workflows.</p>
+                    <p class="hero-desc">I’m Siti Norufakiah Adnan. My work spans full-stack web development, data migration, and CRM automation.</p>
                     <div class="hero-btns">
-                        <a href="#projects" class="btn btn-primary ripple-btn">View Projects</a>
-                        <a href="assets/downloads/resume.pdf" download class="btn btn-secondary ripple-btn">Download Resume</a>
-                        <a href="#contact" class="btn btn-outline ripple-btn">Contact Me</a>
+                        <a href="#projects" class="hero-primary">Explore my projects <span aria-hidden="true">↘</span></a>
+                        <a href="assets/downloads/resume.pdf" download class="hero-resume">Download résumé <span aria-hidden="true">↓</span></a>
                     </div>
-                    
-                    <div class="hero-social">
-                        <a href="https://github.com/fakiah03" class="social-icon" data-tilt data-tilt-scale="1.2" target="_blank"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://linkedin.com/in/siti-norufakiah" class="social-icon" data-tilt data-tilt-scale="1.2" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="mailto:fakiahadnan@gmail.com" class="social-icon" data-tilt data-tilt-scale="1.2"><i class="fa-solid fa-envelope"></i></a>
+                    <div class="hero-stack">
+                        <p>Technologies I work with</p>
+                        <ul>
+                            <li class="stack-html"><i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML5</span></li>
+                            <li class="stack-css"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></li>
+                            <li class="stack-php"><i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span></li>
+                            <li class="stack-js"><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
+                            <li class="stack-python"><i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span></li>
+                            <li class="stack-sql"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MySQL</span></li>
+                            <li class="stack-git"><i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span></li>
+                        </ul>
                     </div>
                 </div>
-                
-                <div class="hero-image" data-aos="fade-left" data-aos-duration="1200" data-tilt data-tilt-max="10" data-tilt-speed="400">
+                <div class="hero-image">
+                    <div class="hero-dots" aria-hidden="true"></div>
+                    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+                    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+                    <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
                     <div class="image-wrapper">
-                        <div class="circular-glow"></div>
-                        <img src="assets\images\profile\profile.png" alt="Fakiah Profile" loading="lazy">
-                        <!-- Floating Shapes -->
-                        <div class="floating-shape shape-1"><i class="fa-brands fa-php"></i></div>
-                        <div class="floating-shape shape-2"><i class="fa-brands fa-js"></i></div>
-                        <div class="floating-shape shape-3"><i class="fa-brands fa-laravel"></i></div>
+                        <img src="assets/images/profile/profile.png" alt="Portrait of Siti Norufakiah Adnan" fetchpriority="high">
+                    </div>
+                    <div class="hero-code" aria-hidden="true">
+                        <div class="hero-code-heading"><span>&lt;/&gt; Code</span><span class="hero-code-status"></span></div>
+                        <pre><code><span class="code-keyword">const</span> developer = {
+  name: <span class="code-value">'Fakiah'</span>,
+  skills: [<span class="code-value">'PHP'</span>, <span class="code-value">'Python'</span>,
+    <span class="code-value">'JavaScript'</span>, <span class="code-value">'MySQL'</span>],
+  passion: <span class="code-value">'Building web apps
+    &amp; data automation'</span>
+};</code></pre>
                     </div>
                 </div>
-                
-                <a href="#about" class="scroll-down">
-                    <span class="mouse">
-                        <span class="wheel"></span>
-                    </span>
-                </a>
             </div>
         </section>
 
         <!-- About Section -->
         <section id="about" class="about section-padding">
-            <div class="container">
-                <div class="section-header" data-aos="fade-up">
-                    <h2 class="section-title">About <span class="accent-text">Me</span></h2>
-                    <div class="section-divider"></div>
+            <div class="container about-overview">
+                <div>
+                    <p class="section-kicker">About me</p>
+                    <h2>Web development meets data automation.</h2>
+                    <p class="about-summary">I’m a Computer Science graduate based in Kelantan. During my internship as an IT Data Analyst Assistant, I worked on data migration, CRM workflows, and a booking website. I’m open to full-time roles and relocation.</p>
+                    <a class="about-action" href="#experience">Explore my experience <span aria-hidden="true">&#8599;</span></a>
                 </div>
-                
-                <div class="about-content">
-                    <div class="about-card glass-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="about-text">
-                            <h3>Biography</h3>
-                            <p>Results-driven Computer Science graduate and Developer with hands-on industry experience as an IT Data Analyst Assistant. Strong foundation in software engineering, cloud database integration (DigitalOcean & MySQL), custom ETL pipelines, and conversational AI workflow architecture. Proven track record in developing full-stack web applications (PHP, JavaScript, HTML/CSS, Java, C++) and translating complex business requirements into high-impact digital solutions. Actively seeking full-time opportunities in Software Development, Data Analytics, or IT Engineering to contribute to organizational success and technological innovation.</p>
-                            <ul class="about-list">
-                                <li><strong>Location:</strong> Rantau Panjang, Kelantan (Open to Remote / Relocation)</li>
-                                <li><strong>Availability:</strong> Immediate / Open for Full-Time Roles</li>
-                                <li><strong>Phone:</strong> +60 10-371-8996</li>
-                                <li><strong>Email:</strong> fakiahadnan@gmail.com</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+                <ul class="about-highlights">
+                    <li><i class="fa-solid fa-code" aria-hidden="true"></i><div><strong>Full-stack development</strong><span>PHP, JavaScript &amp; MySQL</span></div></li>
+                    <li><i class="fa-solid fa-database" aria-hidden="true"></i><div><strong>Data migration</strong><span>ETL &amp; cloud databases</span></div></li>
+                    <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><div><strong>Workflow automation</strong><span>CRM integrations</span></div></li>
+                    <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><div><strong>Computer Science</strong><span>Diploma at UiTM</span></div></li>
+                </ul>
             </div>
         </section>
 
@@ -154,7 +135,8 @@
         <section id="skills" class="skills section-padding">
             <div class="container">
                 <div class="section-header" data-aos="fade-up">
-                    <h2 class="section-title">Technical <span class="accent-text">Skills</span></h2>
+                    <p class="section-kicker">My Skills</p>
+                    <h2 class="section-title">Technologies I <span class="accent-text">Master</span></h2>
                     <div class="section-divider"></div>
                 </div>
                 
@@ -348,48 +330,38 @@
         <!-- Projects Section -->
         <section id="projects" class="projects section-padding">
             <div class="container">
-                <div class="section-header" data-aos="fade-up">
-                    <h2 class="section-title">Featured <span class="accent-text">Projects</span></h2>
+                <div class="section-header">
+                    <p class="section-kicker">Featured Projects</p>
+                    <h2 class="section-title">Some of My <span class="accent-text">Recent Work</span></h2>
                     <div class="section-divider"></div>
                 </div>
-                
-                <div class="projects-desc" data-aos="fade-up" data-aos-delay="100" style="text-align: center; color: var(--text-muted); margin-bottom: 3rem;">
-                    <p>Here is a showcase of my featured projects.</p>
-                </div>
-                
-                <div class="projects-slider-wrap">
-                    <button class="slider-btn prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
-                    <div class="projects-track-container">
-                        <div class="projects-track">
-                            <!-- Project 1 -->
-                    <div class="project-card glass-card mix php mysql javascript" data-aos="fade-up" data-tilt data-tilt-max="5">
+
+                <div class="projects-grid">
+                    <article class="project-card project-card-featured glass-card">
                         <div class="project-img">
-                            <img src="assets/images/projects/masmedparcel.png" alt="Parcel Management System">
-                            <div class="project-overlay">
-                                <button class="btn-view-modal" data-modal="modal-parcel"><i class="fa-solid fa-eye"></i> View</button>
-                            </div>
+                            <span class="project-num" aria-hidden="true">01</span>
+                            <img src="assets/images/projects/masmedparcel.png" alt="MASMED Parcel Hub management system screenshot">
                         </div>
                         <div class="project-info">
                             <h3>MASMED Parcel Hub Management</h3>
-                            <p>A comprehensive system to track and manage parcels efficiently.</p>
+                            <p>A parcel management system for logging arrivals, tracking status, and recording student pickups.</p>
                             <div class="tech-tags">
                                 <span>PHP</span>
                                 <span>MySQL</span>
                                 <span>JS</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/fakiah03/masmed_parcel_hub.git" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                                <button class="btn-view-modal" data-modal="modal-parcel" type="button">View project</button>
+                                <a href="https://github.com/fakiah03/masmed_parcel_hub.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
-                    </div>
-                    
+                    </article>
+
                     <!-- Project 2 -->
-                    <div class="project-card glass-card mix laravel mysql javascript" data-aos="fade-up" data-aos-delay="100" data-tilt data-tilt-max="5">
+                    <article class="project-card glass-card">
                         <div class="project-img">
-                            <img src="assets/images/projects/dreambound.png" alt="Online Bookstore System">
-                            <div class="project-overlay">
-                                <button class="btn-view-modal" data-modal="modal-bookstore"><i class="fa-solid fa-eye"></i> View</button>
-                            </div>
+                            <span class="project-num" aria-hidden="true">02</span>
+                            <img src="assets/images/projects/dreambound.png" loading="lazy" alt="Online Bookstore System">
                         </div>
                         <div class="project-info">
                             <h3>DreamBoundBookstore System</h3>
@@ -401,18 +373,17 @@
                                 <span>HTML/CSS</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/fakiah03/DreamBoundBookStrore_System.git" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                                <button class="btn-view-modal" data-modal="modal-bookstore" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/DreamBoundBookStrore_System.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
-                    </div>
-                    
+                    </article>
+
                     <!-- Project 3 -->
-                    <div class="project-card glass-card mix php mysql java" data-aos="fade-up" data-aos-delay="200" data-tilt data-tilt-max="5">
+                    <article class="project-card glass-card">
                         <div class="project-img">
-                            <img src="assets/images/projects/flashcard.png" alt="English Flashcard Website">
-                            <div class="project-overlay">
-                                <button class="btn-view-modal" data-modal="modal-flashcard"><i class="fa-solid fa-eye"></i> View</button>
-                            </div>
+                            <span class="project-num" aria-hidden="true">03</span>
+                            <img src="assets/images/projects/flashcard.png" loading="lazy" alt="English Flashcard Website">
                         </div>
                         <div class="project-info">
                             <h3>English Flashcard Website</h3>
@@ -423,18 +394,17 @@
                                 <span>MySQL</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/fakiah03/English-Flashcard.git" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                                <button class="btn-view-modal" data-modal="modal-flashcard" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/English-Flashcard.git" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
-                    </div>
-                    
+                    </article>
+
                     <!-- Project 4 -->
-                    <div class="project-card glass-card mix javascript ai web" data-aos="fade-up" data-aos-delay="300" data-tilt data-tilt-max="5">
+                    <article class="project-card glass-card">
                         <div class="project-img">
-                            <img src="assets/images/projects/todo_app.png" alt="TaskMaster To-Do App">
-                            <div class="project-overlay">
-                                <button class="btn-view-modal" data-modal="modal-todo"><i class="fa-solid fa-eye"></i> View</button>
-                            </div>
+                            <span class="project-num" aria-hidden="true">04</span>
+                            <img src="assets/images/projects/todo_app.png" loading="lazy" alt="TaskMaster To-Do App">
                         </div>
                         <div class="project-info">
                             <h3>TaskMaster - AI To-Do App</h3>
@@ -445,13 +415,11 @@
                                 <span>HTML/CSS</span>
                             </div>
                             <div class="project-links">
-                                <a href="https://github.com/fakiah03/todo-app.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                                <button class="btn-view-modal" data-modal="modal-todo" type="button">View details</button>
+                                <a href="https://github.com/fakiah03/todo-app.git" target="_blank" class="btn-icon"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
                             </div>
                         </div>
-                    </div>
-                        </div>
-                    </div>
-                    <button class="slider-btn next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1112,41 +1080,41 @@
         <!-- Contact Section -->
         <section id="contact" class="contact section-padding">
             <div class="container">
-                <div class="section-header" data-aos="fade-up">
-                    <h2 class="section-title">Get In <span class="accent-text">Touch</span></h2>
-                    <div class="section-divider"></div>
-                </div>
-                
-                <div class="contact-grid">
-                    <div class="contact-info" data-aos="fade-right">
-                        <div class="contact-card glass-card">
-                            <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div class="contact-cta-grid" data-aos="fade-up">
+                    <!-- Left: CTA -->
+                    <div class="contact-cta-main">
+                        <p class="section-kicker">Let's Work Together</p>
+                        <h2>Have a project or role in mind?</h2>
+                        <p class="contact-cta-desc">I'm open to full-time Software Developer, Data Analyst, and Full-Stack opportunities. Let's build something impactful together!</p>
+                        <a href="mailto:fakiahadnan@gmail.com" class="hero-primary contact-cta-btn">Get in Touch <span aria-hidden="true">&#8599;</span></a>
+                    </div>
+
+                    <!-- Middle: Highlight Quote Card -->
+                    <div class="contact-highlight-card glass-card">
+                        <div class="quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
+                        <p class="highlight-quote">"Turning raw data and complex business SOPs into scalable web applications, automated ETL pipelines, and clean user experiences."</p>
+                        <div class="highlight-author">
+                            <img src="assets/images/profile/profile.png" alt="Siti Norufakiah Adnan">
                             <div>
-                                <h3>Email Me</h3>
-                                <p>fakiahadnan@gmail.com</p>
+                                <strong>Siti Norufakiah Adnan</strong>
+                                <span>Open to On-Site, Hybrid &amp; Remote</span>
                             </div>
                         </div>
-                        
-                        <div class="contact-card glass-card">
-                            <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-                            <div>
-                                <h3>Call Me</h3>
-                                <p>+60 10-371-8996</p>
-                            </div>
-                        </div>
-                        
-                        <div class="contact-card glass-card">
-                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-                            <div>
-                                <h3>Location</h3>
-                                <p>Rantau Panjang, Kelantan</p>
-                            </div>
-                        </div>
-                        
+                    </div>
+
+                    <!-- Right: Follow & Direct Info -->
+                    <div class="contact-follow">
+                        <p class="section-kicker">Follow Me</p>
                         <div class="contact-social">
-                            <a href="https://linkedin.com/in/siti-norufakiah" class="social-icon" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-                            <a href="https://github.com/fakiah03" class="social-icon" target="_blank"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/fakiah03" class="social-icon" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                            <a href="https://linkedin.com/in/siti-norufakiah" class="social-icon" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                            <a href="mailto:fakiahadnan@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
                         </div>
+                        <ul class="contact-direct-list">
+                            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:fakiahadnan@gmail.com">fakiahadnan@gmail.com</a></li>
+                            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+60103718996">+60 10-371-8996</a></li>
+                            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Rantau Panjang, Kelantan</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -1180,16 +1148,14 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- Isotope for filtering -->
     <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
     
+    <script src="assets/js/bubbles.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/animation.js"></script>
-    <script src="assets/js/typing.js"></script>
     <script src="assets/js/filter.js"></script>
 </body>
 </html>
