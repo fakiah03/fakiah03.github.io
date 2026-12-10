@@ -17,7 +17,7 @@
 ## 2. Pendidikan (Education)
 - **Diploma in Computer Science**
   - Universiti Teknologi MARA (UiTM) Machang Campus (Sep 2024 – Present)
-  - Current CGPA: 3.20
+  - Current CGPA: 3.30
 - **Sijil Pelajaran Malaysia (SPM)**
   - Sekolah Menengah Kebangsaan Rantau Panjang, Kelantan (2020 – 2023)
 
@@ -61,7 +61,7 @@
 2. **DreamBound Bookstore System**
    - *Tech:* PHP, MySQL, JavaScript, HTML5, CSS3
    - *Deskripsi:* Sistem kedai buku e-dagang penuh dengan pengurusan katalog, troli belian, pesanan, dan analitik masa nyata.
-   - *Repo:* https://github.com/fakiah03/dreambound-bookstore.git
+   - *Repo:* https://github.com/fakiah03/DreamBoundBookStrore_System.git
 
 3. **English Flashcard Website**
    - *Tech:* PHP, MySQL, JavaScript, HTML5, CSS3

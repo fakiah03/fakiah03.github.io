@@ -66,21 +66,6 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .hero-content {
-        padding-bottom: 0;
-    }
-
-    .hero-image {
-        justify-self: center;
-        width: min(100%, 24rem);
-        padding-right: 2.5rem;
-    }
-
-    .hero-code {
-        right: 0;
-        top: auto;
-        bottom: 1rem;
-    }
     
     .timeline::before {
         left: 20px;
@@ -104,6 +89,10 @@
 @media (max-width: 576px) {
     .container {
         padding: 0 1.5rem;
+    }
+
+    .nav-actions .btn-resume {
+        display: none;
     }
 
     .about-highlights li {
