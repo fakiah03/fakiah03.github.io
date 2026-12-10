@@ -14,7 +14,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,16 +27,7 @@
     <link rel="stylesheet" href="assets/css/animation.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-<body class="dark-theme">
-
-    <!-- Interactive Floating Bubbles Background -->
-    <canvas id="bubbles-canvas" class="bubbles-canvas" aria-hidden="true"></canvas>
-
-    <!-- Accessible Bubble Motion Toggle -->
-    <button id="bubbles-toggle" class="bubbles-toggle" type="button" aria-label="Pause floating bubbles animation">
-        <i class="fa-solid fa-pause" aria-hidden="true"></i>
-        <span>Pause Bubbles</span>
-    </button>
+<body class="editorial-theme">
 
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress-bar"></div>
@@ -44,18 +35,24 @@
     <!-- Header / Navbar -->
     <header class="header">
         <nav class="navbar container" aria-label="Main navigation">
-            <a href="#home" class="logo" aria-label="Fakiah, home"><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span> Fakiah</a>
+            <a href="#home" class="logo" aria-label="Siti Norufakiah, home">
+                <span class="logo-monogram" aria-hidden="true">F/</span>
+                <span class="logo-text">
+                    <strong>SITI NORUFAKIAH</strong>
+                    <small>SOFTWARE DEVELOPER</small>
+                </span>
+            </a>
             <ul class="nav-links" id="main-nav">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#projects">Work</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#creative">Creative</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="#contact" class="btn-resume">Get in touch <span aria-hidden="true">&#8599;</span></a>
+                <a href="#contact" class="btn-resume">Let's Talk <span aria-hidden="true">&rarr;</span></a>
                 <button class="hamburger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -70,63 +67,114 @@
         <section id="home" class="hero">
             <div class="container hero-container">
                 <div class="hero-content">
-                    <p class="hero-subtitle">Software Developer</p>
-                    <h1 class="hero-title">Hi, I’m <span>Fakiah.</span></h1>
-                    <p class="hero-tagline">I build web apps and automate workflows.</p>
-                    <p class="hero-desc">I’m Siti Norufakiah Adnan. My work spans full-stack web development, data migration, and CRM automation.</p>
+                    <p class="hero-subtitle">Hi, I'm Siti Norufakiah</p>
+                    <h1 class="hero-title">Building Systems<br>That Leave<br><em>A Lasting Impression.</em></h1>
+                    <p class="hero-desc">I’m a passionate Software Developer &amp; Data Analyst helping businesses turn raw data and manual workflows into clean, scalable digital systems.</p>
                     <div class="hero-btns">
-                        <a href="#projects" class="hero-primary">Explore my projects <span aria-hidden="true">↘</span></a>
-                        <a href="assets/downloads/resume.pdf" download class="hero-resume">Download résumé <span aria-hidden="true">↓</span></a>
+                        <a href="#projects" class="hero-primary">View My Work <span aria-hidden="true">&rarr;</span></a>
+                        <a href="#about" class="hero-resume">About Me</a>
                     </div>
-                    <div class="hero-stack">
-                        <p>Technologies I work with</p>
-                        <ul>
-                            <li class="stack-html"><i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML5</span></li>
-                            <li class="stack-css"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS3</span></li>
-                            <li class="stack-php"><i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span></li>
-                            <li class="stack-js"><i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span></li>
-                            <li class="stack-python"><i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span></li>
-                            <li class="stack-sql"><i class="fa-solid fa-database" aria-hidden="true"></i><span>MySQL</span></li>
-                            <li class="stack-git"><i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span></li>
-                        </ul>
-                    </div>
+                    <a href="#services-strip" class="hero-scroll">
+                        <span>Scroll Down</span>
+                        <span class="scroll-arrow" aria-hidden="true">&darr;</span>
+                    </a>
                 </div>
                 <div class="hero-image">
+                    <div class="hero-lavender-circle" aria-hidden="true"></div>
                     <div class="hero-dots" aria-hidden="true"></div>
-                    <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-                    <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
-                    <div class="hero-orb hero-orb-3" aria-hidden="true"></div>
-                    <div class="image-wrapper">
-                        <img src="assets/images/profile/profile.png" alt="Portrait of Siti Norufakiah Adnan" fetchpriority="high">
+                    <!-- Circular Editorial Seal Badge -->
+                    <div class="hero-stamp" aria-hidden="true">
+                        <svg viewBox="0 0 120 120" width="112" height="112">
+                            <defs>
+                                <path id="stampCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                            </defs>
+                            <text font-size="8.2" letter-spacing="2.4" fill="#6b6b78" font-family="Inter, sans-serif" font-weight="600">
+                                <textPath href="#stampCircle">SITI NORUFAKIAH • SOFTWARE DEVELOPER • </textPath>
+                            </text>
+                        </svg>
+                        <span class="stamp-script">Fakiah.</span>
                     </div>
-                    <div class="hero-code" aria-hidden="true">
-                        <div class="hero-code-heading"><span>&lt;/&gt; Code</span><span class="hero-code-status"></span></div>
-                        <pre><code><span class="code-keyword">const</span> developer = {
-  name: <span class="code-value">'Fakiah'</span>,
-  skills: [<span class="code-value">'PHP'</span>, <span class="code-value">'Python'</span>,
-    <span class="code-value">'JavaScript'</span>, <span class="code-value">'MySQL'</span>],
-  passion: <span class="code-value">'Building web apps
-    &amp; data automation'</span>
-};</code></pre>
+                    <div class="image-wrapper">
+                        <img src="assets/images/profile/profile_editorial.png" alt="Editorial monochrome portrait of Siti Norufakiah Adnan" fetchpriority="high">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about section-padding">
-            <div class="container about-overview">
-                <div>
-                    <p class="section-kicker">About me</p>
-                    <h2>Web development meets data automation.</h2>
-                    <p class="about-summary">I’m a Computer Science graduate based in Kelantan. During my internship as an IT Data Analyst Assistant, I worked on data migration, CRM workflows, and a booking website. I’m open to full-time roles and relocation.</p>
-                    <a class="about-action" href="#experience">Explore my experience <span aria-hidden="true">&#8599;</span></a>
+        <!-- 4-Column Core Pillars Strip (matching reference) -->
+        <section id="services-strip" class="pillars-strip">
+            <div class="container">
+                <div class="pillars-grid">
+                    <div class="pillar-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Full-Stack Web</h3>
+                            <p>Clean, responsive web applications built with PHP, JavaScript &amp; MySQL.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Data &amp; ETL</h3>
+                            <p>Python ETL scripting, cloud-to-local migration &amp; customer profiling.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>CRM Automation</h3>
+                            <p>Multi-branched workflows, conversational AI &amp; payment gateways.</p>
+                        </div>
+                    </div>
+                    <div class="pillar-item">
+                        <div class="pillar-icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>UI &amp; Multimedia</h3>
+                            <p>Minimalist digital interfaces, visual posters &amp; campaign assets.</p>
+                        </div>
+                    </div>
                 </div>
-                <ul class="about-highlights">
-                    <li><i class="fa-solid fa-code" aria-hidden="true"></i><div><strong>Full-stack development</strong><span>PHP, JavaScript &amp; MySQL</span></div></li>
-                    <li><i class="fa-solid fa-database" aria-hidden="true"></i><div><strong>Data migration</strong><span>ETL &amp; cloud databases</span></div></li>
-                    <li><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><div><strong>Workflow automation</strong><span>CRM integrations</span></div></li>
-                    <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><div><strong>Computer Science</strong><span>Diploma at UiTM</span></div></li>
+            </div>
+        </section>
+
+        <!-- About Section (Editorial 3-Column Layout matching reference) -->
+        <section id="about" class="about section-padding">
+            <div class="container about-editorial">
+                <div class="about-col-left">
+                    <p class="section-kicker">About Me</p>
+                    <h2 class="editorial-quote-heading">Code is not just<br>what it looks like,<br>it’s how it works.</h2>
+                    <p class="about-summary">I’m a Computer Science graduate from UiTM Machang with industry experience as an IT Data Analyst Assistant at ADDAR GLOBAL SDN BHD. I believe in building digital systems that are clean, scalable, and genuinely solve everyday operational problems.</p>
+                    <p class="about-signature" aria-hidden="true">Fakiah Adnan</p>
+                    <a class="about-action" href="assets/downloads/resume.pdf" download>Download CV <span aria-hidden="true">&darr;</span></a>
+                </div>
+
+                <div class="about-col-center" aria-hidden="true">
+                    <div class="editorial-frame-stage">
+                        <div class="editorial-poster-frame">
+                            <div class="editorial-poster-mat">
+                                <span>GOOD<br>CODE<br>IS GOOD<br>BUSINESS.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="about-stats-list">
+                    <li>
+                        <span class="stat-circle-icon"><i class="fa-regular fa-folder-open" aria-hidden="true"></i></span>
+                        <div><strong>16+</strong><span>PROJECTS COMPLETED</span></div>
+                    </li>
+                    <li>
+                        <span class="stat-circle-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                        <div><strong>ADDAR</strong><span>IT DATA ANALYST INTERN</span></div>
+                    </li>
+                    <li>
+                        <span class="stat-circle-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                        <div><strong>3.20</strong><span>DIPLOMA CGPA · UITM</span></div>
+                    </li>
+                    <li>
+                        <span class="stat-circle-icon"><i class="fa-regular fa-compass" aria-hidden="true"></i></span>
+                        <div><strong>OPEN</strong><span>FULL-TIME &amp; REMOTE</span></div>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -1675,83 +1723,79 @@
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact section-padding">
+        <!-- Contact CTA Banner (Editorial Lavender Band matching reference) -->
+        <section id="contact" class="contact-banner-section">
             <div class="container">
-                <div class="contact-cta-grid" data-aos="fade-up">
-                    <!-- Left: CTA -->
-                    <div class="contact-cta-main">
-                        <p class="section-kicker">Let's Work Together</p>
-                        <h2>Have a project or role in mind?</h2>
-                        <p class="contact-cta-desc">I'm open to full-time Software Developer, Data Analyst, and Full-Stack opportunities. Let's build something impactful together!</p>
-                        <a href="mailto:fakiahadnan@gmail.com" class="hero-primary contact-cta-btn">Get in Touch <span aria-hidden="true">&#8599;</span></a>
+                <div class="contact-lavender-banner" data-aos="fade-up">
+                    <div>
+                        <p class="section-kicker">Have a project or role in mind?</p>
+                        <h2>Let’s Create Something Amazing Together.</h2>
                     </div>
-
-                    <!-- Middle: Highlight Quote Card -->
-                    <div class="contact-highlight-card glass-card">
-                        <div class="quote-mark" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></div>
-                        <p class="highlight-quote">"Turning raw data and complex business SOPs into scalable web applications, automated ETL pipelines, and clean user experiences."</p>
-                        <div class="highlight-author">
-                            <img src="assets/images/profile/profile.png" alt="Siti Norufakiah Adnan">
-                            <div>
-                                <strong>Siti Norufakiah Adnan</strong>
-                                <span>Open to On-Site, Hybrid &amp; Remote</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Follow & Direct Info -->
-                    <div class="contact-follow">
-                        <p class="section-kicker">Follow Me</p>
-                        <div class="contact-social">
-                            <a href="https://github.com/fakiah03" class="social-icon" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                            <a href="https://linkedin.com/in/siti-norufakiah" class="social-icon" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                            <a href="mailto:fakiahadnan@gmail.com" class="social-icon" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
-                        </div>
-                        <ul class="contact-direct-list">
-                            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:fakiahadnan@gmail.com">fakiahadnan@gmail.com</a></li>
-                            <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+60103718996">+60 10-371-8996</a></li>
-                            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Rantau Panjang, Kelantan</span></li>
-                        </ul>
-                    </div>
+                    <a href="mailto:fakiahadnan@gmail.com" class="btn-editorial-dark">Let's Work Together <span aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Editorial 4-Column Footer -->
     <footer class="footer">
         <div class="container footer-container">
-            <div class="footer-top">
-                <div class="footer-logo">
-                    <h2>Fakiah Portfolio</h2>
+            <div class="footer-editorial-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <span class="logo-monogram" aria-hidden="true">F/</span>
+                        <span class="logo-text">
+                            <strong>SITI NORUFAKIAH</strong>
+                            <small>SOFTWARE DEVELOPER</small>
+                        </span>
+                    </a>
                 </div>
-                <div class="footer-links">
-                    <a href="#home">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#creative">Creative</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#education">Education</a>
-                    <a href="#services">Services</a>
-                    <a href="#contact">Contact</a>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Work</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#creative">Creative</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Expertise</h4>
+                    <ul>
+                        <li><a href="#services-strip">Full-Stack Web</a></li>
+                        <li><a href="#services-strip">Data &amp; ETL Pipelines</a></li>
+                        <li><a href="#services-strip">CRM Automation</a></li>
+                        <li><a href="#services-strip">UI &amp; Multimedia</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-contact-list">
+                        <li><i class="fa-regular fa-envelope" aria-hidden="true"></i> <a href="mailto:fakiahadnan@gmail.com">fakiahadnan@gmail.com</a></li>
+                        <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+60103718996">+60 10-371-8996</a></li>
+                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span>Based in Kelantan, Malaysia</span></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Me</h4>
+                    <div class="footer-social-row">
+                        <a href="https://github.com/fakiah03" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        <a href="https://linkedin.com/in/siti-norufakiah" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="mailto:fakiahadnan@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope" aria-hidden="true"></i></a>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Fakiah Portfolio. All rights reserved.</p>
-                <a href="#home" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+                <p>&copy; 2026 Siti Norufakiah Adnan. All rights reserved.</p>
+                <a href="#home" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <!-- Isotope for filtering -->
-    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
-    
-    <script src="assets/js/bubbles.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/animation.js"></script>
     <script src="assets/js/filter.js"></script>

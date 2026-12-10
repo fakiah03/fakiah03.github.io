@@ -1,27 +1,16 @@
 /**
- * Third-party animation library initializations
- * AOS and VanillaTilt
+ * Lightweight Editorial Scroll Reveal Initialization (AOS)
  */
-
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Initialize AOS (Animate On Scroll)
-    AOS.init({
-        duration: 1000,
-        easing: 'ease-in-out',
-        once: true,
-        mirror: false,
-        offset: 50
-    });
-
-    // 2. Initialize Vanilla Tilt only on larger feature cards (skip 30+ small skill cards to keep scrolling smooth)
-    const tiltTargets = document.querySelectorAll('.service-card[data-tilt], .project-card[data-tilt]');
-    if (tiltTargets.length > 0 && typeof VanillaTilt !== 'undefined') {
-        VanillaTilt.init(tiltTargets, {
-            max: 8,
-            speed: 400,
-            glare: false,
-            scale: 1.02
+    if (typeof AOS !== 'undefined') {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        AOS.init({
+            duration: 700,
+            easing: 'ease-out',
+            once: true,
+            mirror: false,
+            offset: 40,
+            disable: prefersReduced
         });
     }
 });
