@@ -76,7 +76,6 @@
                     </div>
                 </div>
                 <div class="hero-image">
-                    <div class="hero-lavender-circle" aria-hidden="true"></div>
                     <div class="image-wrapper">
                         <img src="assets/images/profile/profile-lavender.jpg" alt="Portrait of Siti Norufakiah Adnan at her lavender workspace" fetchpriority="high">
                     </div>
@@ -376,7 +375,8 @@
                     <button class="filter-btn" type="button" data-project-filter="apps">Desktop &amp; Apps</button>
                 </div>
 
-                <div class="projects-grid">
+                <div class="projects-showcase">
+                    <div class="projects-grid">
                     <!-- Project 01 (Featured) -->
                     <article class="project-card project-card-featured glass-card" data-category="ai web">
                         <div class="project-img">
@@ -724,6 +724,23 @@
                             </div>
                         </div>
                     </article>
+                    </div>
+
+                    <!-- Left / Right Editorial Carousel Navigation -->
+                    <div class="projects-carousel-bar" aria-label="Project carousel navigation">
+                        <button id="proj-prev" class="proj-nav-btn" type="button" aria-label="Previous project">
+                            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            <span>Previous</span>
+                        </button>
+                        <div class="proj-nav-center">
+                            <span id="proj-counter" class="proj-counter">01 / 16</span>
+                            <div id="proj-dots" class="proj-dots" role="tablist" aria-label="Select project"></div>
+                        </div>
+                        <button id="proj-next" class="proj-nav-btn proj-nav-next" type="button" aria-label="Next project">
+                            <span>Next Project</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

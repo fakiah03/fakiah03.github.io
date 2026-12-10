@@ -3,24 +3,103 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Project Category Filtering
+    // Full-Width Editorial Project Carousel + Category Filtering
     const projectFilterBtns = document.querySelectorAll('[data-project-filter]');
-    const projectCards = document.querySelectorAll('.projects-grid .project-card');
+    const allProjectCards = Array.from(document.querySelectorAll('.projects-grid .project-card'));
+    const prevProjBtn = document.getElementById('proj-prev');
+    const nextProjBtn = document.getElementById('proj-next');
+    const projCounter = document.getElementById('proj-counter');
+    const projDotsWrap = document.getElementById('proj-dots');
+    const showcaseWrap = document.querySelector('.projects-showcase');
 
-    if (projectFilterBtns.length > 0 && projectCards.length > 0) {
+    if (allProjectCards.length > 0) {
+        let filteredCards = [...allProjectCards];
+        let currentIdx = 0;
+
+        const pad2 = (n) => String(n).padStart(2, '0');
+
+        function renderDots() {
+            if (!projDotsWrap) return;
+            projDotsWrap.innerHTML = '';
+            filteredCards.forEach((card, i) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = `proj-dot${i === currentIdx ? ' active' : ''}`;
+                const title = card.querySelector('h3')?.textContent?.trim() || `Project ${i + 1}`;
+                dot.setAttribute('aria-label', `Show ${title}`);
+                dot.addEventListener('click', () => showProject(i));
+                projDotsWrap.appendChild(dot);
+            });
+        }
+
+        function showProject(index) {
+            if (filteredCards.length === 0) return;
+            currentIdx = (index + filteredCards.length) % filteredCards.length;
+
+            allProjectCards.forEach((c) => c.classList.remove('is-active'));
+            const activeCard = filteredCards[currentIdx];
+            activeCard.classList.add('is-active');
+
+            if (projCounter) {
+                projCounter.textContent = `${pad2(currentIdx + 1)} / ${pad2(filteredCards.length)}`;
+            }
+
+            if (projDotsWrap) {
+                projDotsWrap.querySelectorAll('.proj-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === currentIdx);
+                });
+            }
+        }
+
+        // Clicking the large project preview opens its UI/UX modal
+        allProjectCards.forEach((card) => {
+            const imgWrap = card.querySelector('.project-img');
+            const modalBtn = card.querySelector('.btn-view-modal');
+            if (imgWrap && modalBtn) {
+                imgWrap.addEventListener('click', () => modalBtn.click());
+            }
+        });
+
+        if (prevProjBtn) prevProjBtn.addEventListener('click', () => showProject(currentIdx - 1));
+        if (nextProjBtn) nextProjBtn.addEventListener('click', () => showProject(currentIdx + 1));
+
+        // Category Filter Buttons
         projectFilterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
                 projectFilterBtns.forEach((b) => b.classList.remove('active'));
                 btn.classList.add('active');
 
                 const filter = btn.getAttribute('data-project-filter');
-                projectCards.forEach((card) => {
-                    const categories = (card.getAttribute('data-category') || '').split(/\s+/);
-                    const matches = filter === 'all' || categories.includes(filter);
-                    card.classList.toggle('is-hidden', !matches);
-                });
+                if (filter === 'all') {
+                    filteredCards = [...allProjectCards];
+                } else {
+                    filteredCards = allProjectCards.filter((card) =>
+                        (card.getAttribute('data-category') || '').split(/\s+/).includes(filter)
+                    );
+                }
+                currentIdx = 0;
+                renderDots();
+                showProject(0);
             });
         });
+
+        // Mobile Touch Swipe Support
+        if (showcaseWrap) {
+            let touchStartX = 0;
+            showcaseWrap.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            showcaseWrap.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(diff) > 50) {
+                    if (diff < 0) showProject(currentIdx + 1);
+                    else showProject(currentIdx - 1);
+                }
+            }, { passive: true });
+        }
+
+        renderDots();
+        showProject(0);
     }
 
     // All Posters Gallery Modal
