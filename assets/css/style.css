@@ -243,12 +243,9 @@ main section[id] {
 }
 
 .logo-monogram {
-    font-family: var(--font-serif);
-    font-size: 1.85rem;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    color: var(--ink-dark);
-    line-height: 1;
+    flex: none;
+    width: 40px;
+    height: 40px;
 }
 
 .logo-text {
