@@ -24,7 +24,7 @@
 ---
 
 ## 3. Pengalaman Kerja Industri (Work Experience)
-### **IT Data Analyst Assistant (Intern)**
+### **IT & AI Operations Intern**
 **ADDAR GLOBAL SDN BHD**
 
 #### A. Database Migration & Data Engineering:
