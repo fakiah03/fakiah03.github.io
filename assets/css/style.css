@@ -242,30 +242,9 @@ main section[id] {
     white-space: nowrap;
 }
 
-.logo-monogram {
-    flex: none;
-    width: 40px;
-    height: 40px;
-}
-
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-}
-
-.logo-text strong {
-    font-size: 0.74rem;
-    letter-spacing: 0.18em;
-    color: var(--ink-dark);
-    font-weight: 600;
-}
-
-.logo-text small {
-    font-size: 0.58rem;
-    letter-spacing: 0.2em;
-    color: var(--text-muted);
-    font-weight: 500;
+.logo-wordmark {
+    width: 7.75rem;
+    height: auto;
 }
 
 .nav-links {
