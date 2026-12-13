@@ -29,6 +29,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animation.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/luna-mascot.css">
 </head>
 <body class="editorial-theme">
 
@@ -1953,19 +1954,13 @@
     </footer>
 
     <!-- Floating Interactive Mascot Widget (Luna) -->
-    <aside class="luna-widget luna-roam" id="luna-widget" aria-label="Ask Luna about Fakiah">
+    <aside class="luna-widget" id="luna-widget" data-luna-rig aria-label="Ask Luna about Fakiah">
         <button class="luna-avatar-btn" id="luna-toggle" type="button" aria-expanded="false" aria-controls="luna-bubble" title="Chat with Luna">
-            <span class="luna-motion">
-                <img src="assets/images/luna-mascot.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
-                <svg class="luna-lids" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
-                    <path fill="#e9c7f8" d="M392 478Q399 473 405 454L406 437L415 427L431 423Q458 398 483 402Q513 403 524 439Q545 487 514 503Q465 524 428 509Q411 504 404 496Z"/>
-                    <path fill="#e9c7f8" d="M622 420Q619 389 644 368Q660 356 686 360L704 358L709 372L724 378L717 390L733 397L722 411Q727 443 702 456Q661 468 638 452Q628 443 622 420Z"/>
-                    <path fill="none" stroke="#472751" stroke-width="10" stroke-linecap="round" d="M416 467Q458 488 511 448M634 419Q674 445 715 407"/>
-                </svg>
-            </span>
+            <img src="assets/images/luna-reference-idle.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
+            <span data-luna-art aria-hidden="true" data-idle-src="assets/images/luna-reference-idle.png" data-walk-src="assets/images/luna-reference-walk.png" data-emotes-src="assets/images/luna-reference-actions.png"></span>
         </button>
 
-        <button type="button" class="luna-patrol-control" aria-label="Pause Luna's walk" title="Pause Luna's walk" aria-pressed="false" hidden>Ⅱ</button>
+        <button type="button" data-luna-pause aria-label="Pause Luna’s movement" aria-pressed="false" hidden>Ⅱ</button>
         <div class="luna-bubble" id="luna-bubble" role="dialog" aria-label="Luna's notes about Fakiah" hidden>
             <button class="luna-close" id="luna-close" type="button" aria-label="Close Luna's message">&times;</button>
             <p class="luna-reply" id="luna-reply">That’s my human! Fakiah is a Computer Science grad &amp; Software Developer who builds web systems and automates workflows. I guard her keyboard.</p>
@@ -1989,6 +1984,6 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/animation.js"></script>
     <script src="assets/js/filter.js"></script>
-    <script src="assets/js/luna-roam.js"></script>
+    <script src="assets/js/luna-mascot.js"></script>
 </body>
 </html>

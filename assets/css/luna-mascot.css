@@ -1,0 +1,57 @@
+.luna-rig-ready {
+    position: fixed;
+    left: var(--luna-start, 12px);
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(var(--luna-x, 0px));
+    width: max-content;
+    z-index: 1200;
+    pointer-events: none;
+}
+.luna-rig-ready .luna-avatar-btn,
+.luna-rig-ready .luna-avatar-btn:hover,
+.luna-rig-ready .luna-avatar-btn.is-booped {
+    width: clamp(80px, 10vw, 102px);
+    height: 76px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    animation: none;
+    filter: none;
+}
+.luna-rig-ready .luna-avatar-btn > img { display: none; }
+.luna-rig-ready [data-luna-art] { display: block; width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.luna-rig-ready [data-luna-art] canvas { display: block; width: 100%; height: 100%; overflow: visible; }
+.luna-rig-ready .luna-bubble {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: var(--luna-panel-left, 0px);
+    width: min(304px, calc(100vw - 24px));
+    max-height: 62vh;
+    overflow: auto;
+    pointer-events: auto;
+}
+[data-luna-pause] { display: none; }
+.luna-rig-ready [data-luna-pause]:not([hidden]) {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    bottom: 2px;
+    right: -1px;
+    border-radius: 50%;
+    border: 1px solid #ddc9ef;
+    background: #fbf5ff;
+    color: #573187;
+    font: 600 13px system-ui, sans-serif;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.luna-rig-ready :is(button,select):focus-visible { outline: 2px solid #7341b1; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    .luna-rig-ready .luna-bubble { animation: none; }
+}
