@@ -47,7 +47,7 @@
     border: 1px solid #ddc9ef;
     background: #fbf5ff;
     color: #573187;
-    font: 600 13px system-ui, sans-serif;
+    font: var(--weight-label) 13px var(--font-body);
     cursor: pointer;
     pointer-events: auto;
 }

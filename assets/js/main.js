@@ -38,6 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, { passive: true });
 
+    const copyright = document.querySelector('.footer-bottom');
+    const mascot = document.querySelector('[data-luna-rig]');
+    if (copyright && mascot) {
+        const observer = new IntersectionObserver(([entry]) => {
+            mascot.classList.toggle('near-copyright', entry.isIntersecting);
+        });
+        observer.observe(copyright);
+    }
+
     // 5. Mobile Menu Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-links');
@@ -148,21 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (e.key === 'ArrowLeft') {
             const prev = activeModal.querySelector('.ui-prev');
             if (prev) prev.click();
-        }
-    });
-
-    // 8. Inject skill percentage labels to match clean progress bar rows
-    document.querySelectorAll('.skill-card').forEach(card => {
-        const bar = card.querySelector('.progress-bar');
-        const heading = card.querySelector('h4');
-        if (bar && heading && !card.querySelector('.skill-pct')) {
-            const pct = bar.style.width || '';
-            if (pct) {
-                const span = document.createElement('span');
-                span.className = 'skill-pct';
-                span.textContent = pct;
-                heading.insertAdjacentElement('afterend', span);
-            }
         }
     });
 

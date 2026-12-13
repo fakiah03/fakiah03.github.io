@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 90" fill="#bb85e9">
+<path d="M40 87Q-6 63 21 12" fill="none" stroke="#c896f1" stroke-width="2"/>
+<path id="leaf" d="M19 17Q18 4 32 1Q31 13 19 17"/>
+<use href="#leaf" transform="translate(-3 11) rotate(-62 19 17)"/>
+<use href="#leaf" transform="translate(0 15) rotate(15 19 17)"/>
+<use href="#leaf" transform="translate(-7 25) rotate(-78 19 17)"/>
+<use href="#leaf" transform="translate(-3 30) rotate(0 19 17)"/>
+<use href="#leaf" transform="translate(-6 40) rotate(-92 19 17)"/>
+<use href="#leaf" transform="translate(-2 44) rotate(-15 19 17)"/>
+<use href="#leaf" transform="translate(0 54) rotate(-111 19 17)"/>
+<use href="#leaf" transform="translate(4 56) rotate(-32 19 17)"/>
+<use href="#leaf" transform="translate(10 65) rotate(-132 19 17)"/>
+<use href="#leaf" transform="translate(14 65) rotate(-43 19 17)"/>
+</svg>

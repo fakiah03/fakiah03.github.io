@@ -14,10 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const holder = document.getElementById('id-card-holder');
     const strapLeft = document.getElementById('lanyard-strap-left');
     const strapRight = document.getElementById('lanyard-strap-right');
-    const pawsLeft = document.getElementById('lanyard-paws-left');
-    const pawsRight = document.getElementById('lanyard-paws-right');
-    const hint = document.getElementById('lanyard-hint');
-
     if (!stage || !rig || !holder) return;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -57,20 +53,53 @@ document.addEventListener('DOMContentLoaded', () => {
         return Math.max(min, Math.min(max, val));
     }
 
-    function updateLanyardPaths(dx, dy) {
-        // Resting clasp attachment center in SVG viewBox (440 x 540) is (220, 114)
-        const cx = 220 + dx;
-        const cy = 114 + dy;
-        const ctrlX = 220 + dx * 0.45;
-        const ctrlY = 54 + dy * 0.55;
+    // Place each motif on the strap centerline so it stays intact during swings.
+    const loop = document.getElementById('lanyard-loop-back');
+    const loopGroup = document.getElementById('ribbon-loop');
+    const symbols = ['#strap-paw', '#strap-glint', '#strap-f', '#strap-glint'];
+    const motifs = new Map();
+    for (const path of [strapLeft, strapRight, loop]) {
+        const marks = [];
+        const count = path === loop ? 13 : 8;
+        for (let index = 0; index < count; index++) {
+            const mark = document.createElementNS(path.namespaceURI, 'use');
+            mark.setAttribute('href', symbols[index % symbols.length]);
+            path.parentElement.append(mark);
+            marks.push(mark);
+        }
+        motifs.set(path, marks);
+    }
 
-        const leftD = `M190 -90 Q ${ctrlX - 18} ${ctrlY - 12}, ${cx - 6} ${cy}`;
-        const rightD = `M250 -90 Q ${ctrlX + 18} ${ctrlY - 12}, ${cx + 6} ${cy}`;
+    function positionMotifs(path) {
+        const length = path.getTotalLength();
+        motifs.get(path).forEach((mark, index) => {
+            const distance = length - 24 - index * 34;
+            mark.style.display = distance < 0 ? 'none' : '';
+            if (distance < 0) return;
+            const point = path.getPointAtLength(distance);
+            const next = path.getPointAtLength(distance + 1);
+            const tangent = Math.atan2(next.y - point.y, next.x - point.x) * 180 / Math.PI - 90;
+            const angle = (tangent + 450) % 180 - 90;
+            mark.setAttribute('transform', 'translate(' + point.x + ' ' + point.y + ') rotate(' + angle + ')');
+        });
+    }
+    positionMotifs(loop);
+
+    function updateLanyardPaths(dx, dy) {
+        // The loop and clip share the rig's pivot in the 440 x 540 viewBox.
+        const rotation = angle * Math.PI / 180;
+        const cx = 220 + dx + 11 * Math.sin(rotation);
+        const cy = 103 + dy - 11 * Math.cos(rotation);
+        const ctrlX = 220 + dx * .45;
+        const ctrlY = 23 + dy * .55;
+        const leftD = `M110 -90 Q${ctrlX - 65} ${ctrlY} ${cx - 15 * Math.cos(rotation)} ${cy - 15 * Math.sin(rotation)}`;
+        const rightD = `M330 -90 Q${ctrlX + 65} ${ctrlY} ${cx + 15 * Math.cos(rotation)} ${cy + 15 * Math.sin(rotation)}`;
+        loopGroup.setAttribute('transform', `translate(${dx} ${dy}) rotate(${angle} 220 103)`);
 
         if (strapLeft) strapLeft.setAttribute('d', leftD);
         if (strapRight) strapRight.setAttribute('d', rightD);
-        if (pawsLeft) pawsLeft.setAttribute('d', leftD);
-        if (pawsRight) pawsRight.setAttribute('d', rightD);
+        positionMotifs(strapLeft);
+        positionMotifs(strapRight);
     }
 
     function render(now) {
@@ -122,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
     rig.addEventListener('pointerdown', (e) => {
         isDragging = true;
         rig.classList.add('is-dragging');
-        if (hint) hint.classList.add('is-hidden');
         rig.setPointerCapture(e.pointerId);
         dragStartX = e.clientX;
         dragStartY = e.clientY;
@@ -136,8 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     rig.addEventListener('pointermove', (e) => {
         if (isDragging) {
-            const rawX = pointerStartCardX + (e.clientX - dragStartX);
-            const rawY = pointerStartCardY + (e.clientY - dragStartY);
+            const scale = stage.getBoundingClientRect().width / stage.offsetWidth;
+            const rawX = pointerStartCardX + (e.clientX - dragStartX) / scale;
+            const rawY = pointerStartCardY + (e.clientY - dragStartY) / scale;
             // Elastic resistance curve as you pull further
             x = clamp(rawX, -MAX_DRAG_X, MAX_DRAG_X);
             y = clamp(rawY, -35, MAX_DRAG_Y);

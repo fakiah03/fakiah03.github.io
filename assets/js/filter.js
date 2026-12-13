@@ -3,266 +3,159 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Full-Width Editorial Project Carousel + Category Filtering
-    const projectFilterBtns = document.querySelectorAll('[data-project-filter]');
-    const allProjectCards = Array.from(document.querySelectorAll('.projects-grid .project-card'));
-    const prevProjBtn = document.getElementById('proj-prev');
-    const nextProjBtn = document.getElementById('proj-next');
-    const projCounter = document.getElementById('proj-counter');
-    const projDotsWrap = document.getElementById('proj-dots');
-    const showcaseWrap = document.querySelector('.projects-showcase');
+    // Keep the original project order across filtering and expansion.
+    const work = document.getElementById('projects');
+    const grid = work.querySelector('.work-grid');
+    const extra = work.querySelector('.work-extra');
+    const more = work.querySelector('.work-more');
+    const filters = work.querySelectorAll('[data-project-filter]');
+    const projects = Array.from(grid.children);
+    let expanded = false;
+    let matches = projects;
 
-    if (allProjectCards.length > 0) {
-        let filteredCards = [...allProjectCards];
-        let currentIdx = 0;
-
-        const pad2 = (n) => String(n).padStart(2, '0');
-
-        function renderDots() {
-            if (!projDotsWrap) return;
-            projDotsWrap.innerHTML = '';
-            filteredCards.forEach((card, i) => {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = `proj-dot${i === currentIdx ? ' active' : ''}`;
-                const title = card.querySelector('h3')?.textContent?.trim() || `Project ${i + 1}`;
-                dot.setAttribute('aria-label', `Show ${title}`);
-                dot.addEventListener('click', () => showProject(i));
-                projDotsWrap.appendChild(dot);
-            });
-        }
-
-        function showProject(index) {
-            if (filteredCards.length === 0) return;
-            currentIdx = (index + filteredCards.length) % filteredCards.length;
-
-            allProjectCards.forEach((c) => c.classList.remove('is-active'));
-            const activeCard = filteredCards[currentIdx];
-            activeCard.classList.add('is-active');
-
-            if (projCounter) {
-                projCounter.textContent = `${pad2(currentIdx + 1)} / ${pad2(filteredCards.length)}`;
-            }
-
-            if (projDotsWrap) {
-                projDotsWrap.querySelectorAll('.proj-dot').forEach((d, i) => {
-                    d.classList.toggle('active', i === currentIdx);
-                });
-            }
-        }
-
-        // Clicking the large project preview opens its UI/UX modal
-        allProjectCards.forEach((card) => {
-            const imgWrap = card.querySelector('.project-img');
-            const modalBtn = card.querySelector('.btn-view-modal');
-            if (imgWrap && modalBtn) {
-                imgWrap.addEventListener('click', () => modalBtn.click());
-            }
-        });
-
-        if (prevProjBtn) prevProjBtn.addEventListener('click', () => showProject(currentIdx - 1));
-        if (nextProjBtn) nextProjBtn.addEventListener('click', () => showProject(currentIdx + 1));
-
-        // Category Filter Buttons
-        projectFilterBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                projectFilterBtns.forEach((b) => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filter = btn.getAttribute('data-project-filter');
-                if (filter === 'all') {
-                    filteredCards = [...allProjectCards];
-                } else {
-                    filteredCards = allProjectCards.filter((card) =>
-                        (card.getAttribute('data-category') || '').split(/\s+/).includes(filter)
-                    );
-                }
-                currentIdx = 0;
-                renderDots();
-                showProject(0);
-            });
-        });
-
-        // Mobile Touch Swipe Support
-        if (showcaseWrap) {
-            let touchStartX = 0;
-            showcaseWrap.addEventListener('touchstart', (e) => {
-                touchStartX = e.changedTouches[0].clientX;
-            }, { passive: true });
-            showcaseWrap.addEventListener('touchend', (e) => {
-                const diff = e.changedTouches[0].clientX - touchStartX;
-                if (Math.abs(diff) > 50) {
-                    if (diff < 0) showProject(currentIdx + 1);
-                    else showProject(currentIdx - 1);
-                }
-            }, { passive: true });
-        }
-
-        renderDots();
-        showProject(0);
+    function updateExpansion() {
+        extra.hidden = !expanded;
+        more.hidden = matches.length <= 5;
+        more.setAttribute('aria-expanded', String(expanded));
+        more.querySelector('span').textContent = expanded ? 'Show Less' : 'View All Projects';
+        const count = expanded ? matches.length : Math.min(matches.length, 5);
+        work.querySelector('.work-status').textContent = `Showing ${count} of ${matches.length} projects`;
+        window.AOS?.refresh();
     }
 
-    // All Posters Gallery Modal
-    const galleryModal = document.getElementById('gallery-modal');
-    const viewAllBtn = document.getElementById('view-all-posters-btn');
-    const closeGalleryBtn = document.getElementById('close-gallery-modal');
-
-    if (galleryModal && viewAllBtn) {
-        viewAllBtn.addEventListener('click', () => {
-            galleryModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
-
-        const closeGallery = () => {
-            galleryModal.classList.remove('active');
-            if (!document.getElementById('creative-modal').classList.contains('active')) {
-                document.body.style.overflow = '';
-            }
-        };
-
-        if (closeGalleryBtn) closeGalleryBtn.addEventListener('click', closeGallery);
-
-        galleryModal.addEventListener('click', (e) => {
-            if (e.target === galleryModal) closeGallery();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && galleryModal.classList.contains('active') && !document.getElementById('creative-modal').classList.contains('active')) {
-                closeGallery();
-            }
-        });
+    function showProjects(filter) {
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+        const key = filter.dataset.projectFilter;
+        matches = projects.filter(card => key === 'all' || card.dataset.category.split(' ').includes(key));
+        grid.replaceChildren(...matches.slice(0, 5));
+        extra.replaceChildren(...matches.slice(5));
+        grid.classList.toggle('short-list', matches.length < 4);
+        updateExpansion();
     }
 
-    // Creative Works Lightbox Modal with Zoom
-    const creativeModal = document.getElementById('creative-modal');
-    const closeCreativeModalBtn = document.getElementById('close-creative-modal');
-    const viewCreativeBtns = document.querySelectorAll('.view-creative-btn');
-    const modalImg = document.getElementById('modal-creative-img');
-    const imgWrap = document.getElementById('lightbox-img-wrap');
+    filters.forEach(button => button.addEventListener('click', () => showProjects(button)));
+    more.addEventListener('click', () => {
+        expanded = !expanded;
+        updateExpansion();
+        const target = expanded ? extra : grid;
+        if (expanded) extra.querySelector('button').focus({ preventScroll: true });
+        else filters.forEach(button => {
+            if (button.getAttribute('aria-pressed') === 'true') button.focus({ preventScroll: true });
+        });
+        target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
 
-    let currentZoom = 1;
-    const minZoom = 0.5;
-    const maxZoom = 4;
+    projects.forEach(card => {
+        const button = card.querySelector('button');
+        const dialog = document.getElementById(button.getAttribute('aria-controls'));
+        const tags = card.querySelector('.work-tags').cloneNode(true);
+        dialog.querySelector('.work-details').before(tags);
+        card.addEventListener('click', () => {
+            button.focus({ preventScroll: true });
+            dialog.showModal();
+            dialog.scrollTop = 0;
+        });
+        dialog.addEventListener('click', event => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX > rect.right ||
+                event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+        });
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') dialog.querySelector('.ui-prev')?.click();
+            if (event.key === 'ArrowRight') dialog.querySelector('.ui-next')?.click();
+        });
+    });
+    showProjects(filters[0]);
 
-    function applyZoom() {
-        if (modalImg) {
-            modalImg.style.transform = `scale(${currentZoom})`;
-            if (imgWrap) {
-                imgWrap.style.cursor = currentZoom > 1 ? 'grab' : 'default';
-            }
+    const art = document.querySelector('#creative');
+    const cards = [...art.querySelectorAll('[data-art-kind]')];
+    const artMore = art.querySelector('.art-more');
+    const viewer = art.querySelector('dialog');
+    const canvas = viewer.querySelector('.art-canvas');
+    const image = canvas.querySelector('img');
+    const categories = art.querySelectorAll('[data-art-filter]');
+    const limit = 6;
+    let collection = cards;
+    let current = 0;
+    let allVisible = false;
+    let scale = 1;
+
+    art.querySelector('#art-count').textContent = '(' + cards.length + ')';
+    function displayArt() {
+        cards.forEach(card => {
+            const index = collection.indexOf(card);
+            card.hidden = index < 0 || (!allVisible && index >= limit);
+        });
+        artMore.hidden = collection.length <= limit;
+        artMore.setAttribute('aria-expanded', String(allVisible));
+        artMore.querySelector('span').textContent = allVisible ? 'Show Less' : 'View All Posters (' + collection.length + ')';
+        window.AOS?.refresh();
+    }
+    categories.forEach(button => button.addEventListener('click', () => {
+        categories.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
+        const category = button.dataset.artFilter;
+        collection = cards.filter(card => category === 'all' || card.dataset.artKind === category);
+        allVisible = false;
+        displayArt();
+    }));
+    artMore.addEventListener('click', () => {
+        allVisible = !allVisible;
+        displayArt();
+        const focus = allVisible ? collection[limit].querySelector('button') : art.querySelector('[aria-pressed="true"]');
+        focus.focus({ preventScroll: true });
+        (allVisible ? collection[limit] : art).scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
+    displayArt();
+
+    function zoom(value) {
+        const next = Math.max(.5, Math.min(4, value));
+        const x = (canvas.scrollLeft + canvas.clientWidth / 2) / Math.max(image.clientWidth, canvas.clientWidth);
+        const y = (canvas.scrollTop + canvas.clientHeight / 2) / Math.max(image.clientHeight, canvas.clientHeight);
+        scale = next;
+        image.style.width = image.style.height = next * 100 + '%';
+        canvas.scrollLeft = x * image.clientWidth - canvas.clientWidth / 2;
+        canvas.scrollTop = y * image.clientHeight - canvas.clientHeight / 2;
+        canvas.classList.toggle('enlarged', next > 1);
+        viewer.querySelector('[data-art-action="reset"]').textContent = next * 100 + '%';
+    }
+    function showArt(index) {
+        current = (index + collection.length) % collection.length;
+        const card = collection[current];
+        const original = card.querySelector('img');
+        image.src = original.src;
+        image.alt = original.alt;
+        viewer.querySelector('h3').textContent = card.dataset.artTitle;
+        const tools = [...card.querySelectorAll('.art-tags span')].map(tag => tag.textContent);
+        viewer.querySelector('p').textContent = tools.join(', ') + '  \u00b7  ' + (current + 1) + ' / ' + collection.length;
+        if (!viewer.open) viewer.showModal();
+        zoom(1);
+    }
+    cards.forEach(card => card.querySelector('button').addEventListener('click', () => showArt(collection.indexOf(card))));
+    const controls = {
+        close: () => viewer.close(), next: () => showArt(current + 1), prev: () => showArt(current - 1),
+        minus: () => zoom(scale - .5), plus: () => zoom(scale + .5), reset: () => zoom(1)
+    };
+    viewer.querySelectorAll('[data-art-action]').forEach(button =>
+        button.addEventListener('click', controls[button.dataset.artAction]));
+    viewer.addEventListener('keydown', event => {
+        const action = {ArrowLeft:'prev', ArrowRight:'next', '+':'plus', '-':'minus', '0':'reset'}[event.key];
+        if (action && !event.ctrlKey && !event.metaKey) {
+            event.preventDefault();
+            controls[action]();
         }
-    }
-
-    function resetZoom() {
-        currentZoom = 1;
-        applyZoom();
-    }
-
-    if (creativeModal && modalImg) {
-        // Zoom buttons
-        const zoomInBtn = document.getElementById('zoom-in-btn');
-        const zoomOutBtn = document.getElementById('zoom-out-btn');
-        const zoomResetBtn = document.getElementById('zoom-reset-btn');
-
-        if (zoomInBtn) zoomInBtn.addEventListener('click', () => { currentZoom = Math.min(maxZoom, currentZoom + 0.5); applyZoom(); });
-        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => { currentZoom = Math.max(minZoom, currentZoom - 0.5); applyZoom(); });
-        if (zoomResetBtn) zoomResetBtn.addEventListener('click', resetZoom);
-
-        // Mousewheel zoom
-        if (imgWrap) {
-            imgWrap.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                if (e.deltaY < 0) {
-                    currentZoom = Math.min(maxZoom, currentZoom + 0.25);
-                } else {
-                    currentZoom = Math.max(minZoom, currentZoom - 0.25);
-                }
-                applyZoom();
-            });
-
-            // Drag to pan when zoomed
-            let isDragging = false;
-            let startX, startY, scrollLeft, scrollTop;
-
-            imgWrap.addEventListener('mousedown', (e) => {
-                if (currentZoom <= 1) return;
-                isDragging = true;
-                imgWrap.style.cursor = 'grabbing';
-                startX = e.pageX - imgWrap.offsetLeft;
-                startY = e.pageY - imgWrap.offsetTop;
-                scrollLeft = imgWrap.scrollLeft;
-                scrollTop = imgWrap.scrollTop;
-            });
-
-            imgWrap.addEventListener('mouseleave', () => { isDragging = false; if (currentZoom > 1) imgWrap.style.cursor = 'grab'; });
-            imgWrap.addEventListener('mouseup', () => { isDragging = false; if (currentZoom > 1) imgWrap.style.cursor = 'grab'; });
-
-            imgWrap.addEventListener('mousemove', (e) => {
-                if (!isDragging) return;
-                e.preventDefault();
-                const x = e.pageX - imgWrap.offsetLeft;
-                const y = e.pageY - imgWrap.offsetTop;
-                const walkX = (x - startX) * 1.5;
-                const walkY = (y - startY) * 1.5;
-                imgWrap.scrollLeft = scrollLeft - walkX;
-                imgWrap.scrollTop = scrollTop - walkY;
-            });
+    });
+    canvas.addEventListener('wheel', event => {
+        if (event.ctrlKey) return;
+        event.preventDefault();
+        zoom(scale - Math.sign(event.deltaY) * .25);
+    }, {passive:false});
+    canvas.addEventListener('pointerdown', event => {
+        if (scale > 1 && event.pointerType === 'mouse') canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', event => {
+        if (event.pointerType === 'mouse' && canvas.hasPointerCapture(event.pointerId)) {
+            canvas.scrollBy(-event.movementX, -event.movementY);
         }
-
-        viewCreativeBtns.forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                const title = this.getAttribute('data-title');
-                const tools = this.getAttribute('data-tools');
-                const img = this.getAttribute('data-img');
-
-                document.getElementById('modal-creative-title').textContent = title;
-                modalImg.src = img;
-                resetZoom();
-                
-                // Render tools
-                const toolsContainer = document.getElementById('modal-creative-tools');
-                if (toolsContainer) {
-                    toolsContainer.innerHTML = '';
-                    if (tools) {
-                        tools.split(',').forEach(t => {
-                            const span = document.createElement('span');
-                            span.textContent = t.trim();
-                            toolsContainer.appendChild(span);
-                        });
-                    }
-                }
-
-                creativeModal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        const closeCreativeModal = () => {
-            creativeModal.classList.remove('active');
-            resetZoom();
-            if (!galleryModal || !galleryModal.classList.contains('active')) {
-                document.body.style.overflow = '';
-            }
-        };
-
-        if (closeCreativeModalBtn) {
-            closeCreativeModalBtn.addEventListener('click', closeCreativeModal);
-        }
-
-        creativeModal.addEventListener('click', function(e) {
-            if (e.target === creativeModal) {
-                closeCreativeModal();
-            }
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && creativeModal.classList.contains('active')) {
-                closeCreativeModal();
-            }
-        });
-    }
-
-    // Initialize
-    updateSlider();
+    });
 });

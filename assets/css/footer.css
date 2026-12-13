@@ -1,0 +1,117 @@
+@font-face {
+    font-family: "Bodoni Moda";
+    src: url("../fonts/bodoni-moda-600-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 600;
+    font-display: swap;
+}
+
+.royal-footer {
+    --rule: rgb(230 205 250 / 34%);
+    background: linear-gradient(155deg, #51236b, #281036);
+    color: #ddd0e9;
+    font-size: clamp(.875rem, 1.05vw, 1.04rem);
+    line-height: 1.5;
+}
+.royal-wave { display:block; width:100%; height:clamp(44px,5vw,86px); }
+.royal-inner { width:min(92%,1440px); margin:auto; }
+.royal-grid {
+    display:grid;
+    grid-template-columns: 24fr 17fr 20fr 24fr 15fr;
+    padding: clamp(24px,2.3vw,40px) 0;
+}
+.royal-brand { align-self:center; justify-self:center; text-align:center; padding-right:8%; }
+.royal-brand a {
+    display:inline-flex;
+    align-items:center;
+    gap:.25em;
+    color:white;
+    font:italic 600 clamp(2.5rem,3.8vw,3.9rem)/1.14 "Bodoni Moda",serif;
+    letter-spacing:-.025em;
+}
+.royal-brand img { width:1.38em; height:auto; filter:brightness(1.7) drop-shadow(0 0 1px white); }
+.royal-brand p {
+    margin:.35rem auto 0;
+    font-size:1.09em;
+    font-style:italic;
+    width:fit-content;
+    border-bottom:1px solid var(--rule);
+}
+.royal-col { border-left:1px solid var(--rule); padding-inline:clamp(16px,2vw,34px) 8px; }
+.royal-col:last-child { padding-right:0; }
+.royal-col h4 {
+    display:flex;
+    align-items:center;
+    gap:.5em;
+    color:white;
+    font:italic var(--weight-heading) clamp(1.23rem,1.55vw,1.6rem)/1.25 var(--font-heading);
+    margin:0 0 .85rem;
+}
+.royal-footer svg:not(.royal-wave) { flex:none; width:1.1em; height:1.1em; stroke-width:1.7; }
+.royal-col ul { display:grid; gap:0; list-style:none; margin:0; padding:0; }
+.royal-col li { margin:0; display:flex; align-items:center; gap:.6em; min-height:2.45em; }
+.royal-brand + .royal-col li { min-height:1.92em; }
+.royal-col li a { padding-block:.2em; }
+.royal-col li a:hover { color:white; text-decoration:underline; text-underline-offset:4px; }
+.royal-social { display:flex; gap:clamp(8px,1vw,16px); padding-top:.6em; }
+.royal-social a, .royal-footer .back-to-top {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    color:white;
+    font-size:1.3rem;
+    background:transparent;
+    border:1px solid #d9a9f4bd;
+    border-radius:11px;
+    transition:background .2s, border-color .2s;
+}
+.royal-social a:hover, .royal-footer .back-to-top:hover { background:#ffffff1a; border-color:white; }
+.royal-footer a:focus-visible { outline:2px solid white; outline-offset:3px; }
+.royal-footer .footer-bottom {
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:1rem;
+    border-top:1px solid var(--rule);
+    color:inherit;
+    padding:1rem 0 1.35rem;
+    font-size:.93em;
+}
+.royal-footer .footer-bottom p { font:italic 500 1.3em/1.4 var(--font-heading); color:white; margin:0; }
+.royal-footer .back-to-top { justify-self:end; }
+
+@media(max-width:1220px) {
+    .royal-grid { grid-template-columns:21fr 17fr 20fr 25fr 17fr; }
+    .royal-col { padding-left:14px; }
+    .royal-social { gap:7px; }
+}
+@media(max-width:1080px) {
+    .royal-grid { grid-template-columns:1fr 1.2fr 1.55fr 1fr; row-gap:1.7rem; }
+    .royal-brand { grid-column:1/-1; padding:0; }
+    .royal-col:nth-child(2) { border:0; padding-left:0; }
+    .royal-col li a { padding-block:.5rem; }
+    .royal-footer .footer-bottom { grid-template-columns:1fr auto auto; }
+}
+@media(max-width:820px) {
+    .royal-grid { grid-template-columns:1fr 1fr; padding-bottom:76px; }
+    .royal-col { border:none; padding:0; }
+    .royal-col li { min-height:44px; }
+    .royal-col li a { padding-block:.72rem; }
+    .royal-footer .footer-bottom { grid-template-columns:1fr auto; gap:.25rem .5rem; padding:10px 0; }
+    .royal-footer .footer-bottom p { grid-row:1; }
+    .royal-footer .back-to-top { grid-area:1/2/3/3; }
+}
+@media(max-width:570px) {
+    .royal-inner { width:89%; }
+    .royal-grid { grid-template-columns: .85fr 1.15fr; gap:1.35rem .55rem; }
+    .royal-col h4 { font-size:1.1rem; margin-bottom:.5rem; }
+    .royal-col li { gap:.25rem; }
+    .royal-col:nth-last-child(-n+2) { grid-column:1/-1; border-top:1px solid var(--rule); padding-top:1.2rem; }
+    .royal-social { gap:1rem; }
+    .royal-footer .footer-bottom { font-size:.8rem; line-height:1.3; }
+    .royal-footer .footer-bottom p { font-size:1.15em; line-height:1.25; }
+}
+@media(max-width:360px) {
+    .royal-col h4 { font-size:1rem; gap:.3em; }
+    .royal-footer .footer-bottom { padding:5px 0; }
+}

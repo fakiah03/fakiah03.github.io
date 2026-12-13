@@ -1,0 +1,187 @@
+#about {
+    position: relative;
+    isolation: isolate;
+    scroll-margin-top: 86px;
+    padding: clamp(64px,6vw,104px) 0 clamp(88px,8vw,144px);
+    border: 0;
+    color: #301442;
+    font: var(--weight-body) var(--size-body)/var(--leading-body) var(--font-body);
+    background: url('../images/showcase/curves.svg') center / 100% 100% no-repeat,
+        radial-gradient(ellipse at 25% 46%, #fff, transparent 55%),
+        radial-gradient(ellipse at 85% 15%, #efdcff, transparent 60%),
+        linear-gradient(155deg,#e6cefc,#fcf7ff 54%,#f6edff);
+}
+#about::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: min(20%,155px);
+    z-index: -1;
+    background: url('../images/lavender-waves.svg') center bottom / 100% 100% no-repeat;
+    opacity: .65;
+}
+#about .bio-layout {
+    width: min(87%,1460px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 32fr 38fr 30fr;
+    gap: 1.2%;
+    align-items: center;
+}
+#about .bio-intro { container-type: inline-size; min-width: 0; }
+#about .bio-label {
+    font-weight: 800;
+    font-size: clamp(.87rem,1.23vw,1.3rem);
+    color: #9435cd;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin: 0 0 1em;
+}
+#about .bio-label span { color: #ca90f5; font-size: .85em; }
+#about h2 {
+    color: #36184b;
+    font: var(--weight-heading) 13.1cqw/1.12 var(--font-heading);
+    letter-spacing: -.037em;
+    margin: 0 0 1.06em;
+}
+#about h2 em {
+    position: relative;
+    display: inline-block;
+    padding: 0 .09em .19em;
+    margin: 0 -.09em -.19em;
+    color: transparent;
+    background: linear-gradient(160deg,#a543e0,#7826af 56%,#be67f4);
+    background-clip: text;
+}
+#about h2 svg {
+    position: absolute;
+    width: 108%;
+    left: 2%;
+    bottom: -.4em;
+    color: #ab43e5;
+    pointer-events: none;
+}
+#about .about-summary {
+    color: #3a234c;
+    font-size: clamp(.94rem,1.08vw,1.12rem);
+    line-height: 1.55;
+    margin: 0 0 1.25em;
+}
+#about .about-signature {
+    color: #7929ad;
+    font-family: var(--font-script);
+    font-size: clamp(2.1rem,2.9vw,3rem);
+    margin: 0 0 .45em;
+}
+#about .about-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7em;
+    padding: .83em 1.8em;
+    min-height: 46px;
+    background: linear-gradient(130deg,#fff,#f5eaff);
+    color: #461765;
+    border: 1px solid #e0c2fc;
+    border-radius: 10px;
+    box-shadow: 0 6px 14px #873bb822;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font: var(--weight-bold) clamp(.83rem,1vw,1rem) var(--font-body);
+    transition: transform .22s, box-shadow .22s;
+}
+#about .about-action:focus-visible { outline: 3px solid #832eb5; outline-offset: 4px; }
+#about .bio-scene {
+    position: relative;
+    min-width: 0;
+    pointer-events: none;
+}
+#about .bio-scene::before {
+    content: "";
+    position: absolute;
+    inset: 10% 0 -5%;
+    background: radial-gradient(ellipse at 50% 65%,#ca88f96b,transparent 68%);
+}
+#about .bio-scene img {
+    display: block;
+    position: relative;
+    width: 111%;
+    max-width: none;
+    margin-inline: -5.5%;
+    height: auto;
+    filter: drop-shadow(0 14px 16px #8a3ec224);
+    animation: about-workspace-float 6s ease-in-out infinite alternate;
+}
+@keyframes about-workspace-float { from { transform: translateY(4px); } to { transform: translateY(-5px); } }
+#about .bio-highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(12px,1vw,17px);
+}
+#about .bio-highlights li {
+    display: flex;
+    align-items: center;
+    gap: clamp(13px,1.5vw,25px);
+    padding: clamp(12px,1vw,18px);
+    border-radius: 30px;
+    border: 1px solid white;
+    background: linear-gradient(130deg,#ffffffd9,#fcf7ffc2 57%,#f8efff9e);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 20px #7626aa1c, 0 0 0 1px #d6aeff55;
+    transition: transform .25s, box-shadow .25s;
+}
+#about .bio-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: clamp(54px,4.8vw,78px);
+    aspect-ratio: 1.06;
+    border-radius: 31%;
+    background: linear-gradient(160deg,#fff,#f2dbff 55%,#e4bdff);
+    box-shadow: inset 0 0 0 1px #e9caff;
+}
+#about .bio-icon svg { width: 54%; height: 54%; stroke: #8026ab; fill: #c490ed; stroke-width: 1.7; }
+#about .bio-highlights li div {
+    text-transform: uppercase;
+    font-size: clamp(.76rem,.97vw,1rem);
+    font-weight: 750;
+    letter-spacing: .055em;
+    color: #59416b;
+}
+#about .bio-highlights strong {
+    display: block;
+    font: var(--weight-heading) clamp(1.85rem,2.42vw,2.6rem)/1.12 var(--font-heading);
+    color: #351049;
+    margin-bottom: .12em;
+    letter-spacing: -.03em;
+}
+#about .bio-highlights small { display: block; text-transform: none; font-weight: 500; letter-spacing: normal; font-size: .9em; }
+#about .bio-trail { position: absolute; right: 6%; bottom: 11%; color: #c782f1; transform: rotate(-20deg); }
+#about .bio-trail svg { width: 36px; height: 36px; fill: currentColor; stroke: none; }
+#about .bio-trail svg:first-child { transform: translate(-9px,8px) scale(.73); }
+@media (hover:hover) {
+    #about .about-action:hover, #about .bio-highlights li:hover { transform: translateY(-3px); box-shadow: 0 10px 22px #8220be30; }
+}
+@media (max-width: 1100px) {
+    #about .bio-layout { width: 90%; grid-template-columns: 1fr 1.1fr; gap: 32px 3%; }
+    #about .bio-highlights { grid-column: 1/-1; grid-template-columns: repeat(2, minmax(0,1fr)); }
+    #about .bio-trail { bottom: 3%; }
+    #about h2 { font-size: min(13.1cqw,3.2rem); }
+}
+@media (max-width: 700px) {
+    #about { padding: 45px 0 80px; }
+    #about .bio-layout { width: min(88%,450px); grid-template-columns: minmax(0,1fr); gap: 25px; }
+    #about .bio-intro { text-align: center; }
+    #about h2 { font-size: min(12.4cqw,3.2rem); }
+    #about .bio-scene img { width: 100%; margin: 0; }
+    #about .bio-highlights { grid-template-columns: 1fr; }
+    #about .bio-highlights li { padding: 14px 18px; gap: 18px; }
+    #about .bio-trail { bottom: 1.8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #about .bio-scene img { animation: none; }
+    #about .about-action, #about .bio-highlights li { transition: none; }
+    #about .about-action:hover, #about .bio-highlights li:hover { transform: none; }
+}

@@ -25,10 +25,6 @@
     --shadow-hover: 0 18px 40px rgba(107, 78, 155, 0.12);
 
     /* Typography */
-    --font-serif: 'Playfair Display', Georgia, serif;
-    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-script: 'Great Vibes', cursive;
 
     /* Transitions & Spacing */
     --transition-fast: 0.2s ease;
@@ -54,7 +50,9 @@ body {
     font-family: var(--font-body);
     background-color: var(--bg-primary);
     color: var(--ink-dark);
-    line-height: 1.65;
+    font-size: var(--size-body);
+    font-weight: var(--weight-body);
+    line-height: var(--leading-body);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
@@ -62,8 +60,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: var(--ink-dark);
-    font-weight: 600;
-    line-height: 1.2;
+    font-weight: var(--weight-heading);
+    line-height: var(--leading-heading);
 }
 
 a {
@@ -186,7 +184,7 @@ main section[id] {
 }
 
 .section-title {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: clamp(2rem, 3.4vw, 2.75rem);
     font-weight: 500;
     color: var(--ink-dark);
@@ -374,7 +372,7 @@ button:focus-visible {
 }
 
 .hero-title {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: clamp(2.45rem, 4.2vw, 4.15rem);
     font-weight: 500;
     line-height: 1.08;
@@ -522,7 +520,7 @@ button:focus-visible {
 }
 
 .editorial-quote-heading {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: clamp(1.75rem, 2.7vw, 2.35rem);
     font-weight: 500;
     line-height: 1.2;
@@ -609,7 +607,7 @@ button:focus-visible {
 
 .about-stats-list strong {
     display: block;
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: 1.55rem;
     font-weight: 600;
     color: var(--ink-dark);
@@ -834,7 +832,7 @@ button:focus-visible {
 }
 
 .project-info h3 {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: clamp(2rem, 3.4vw, 3.1rem);
     font-weight: 500;
     line-height: 1.1;
@@ -946,7 +944,7 @@ button:focus-visible {
     background: rgba(20, 20, 24, 0.78);
     border: none;
     color: #FFFFFF;
-    font-family: monospace;
+    font-family: var(--font-body);
     font-size: 0.74rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -1020,7 +1018,7 @@ button:focus-visible {
 }
 
 .proj-counter {
-    font-family: monospace;
+    font-family: var(--font-body);
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -1282,7 +1280,7 @@ button:focus-visible {
 }
 
 .modal-title {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: 1.7rem;
     margin-bottom: 1.25rem;
 }
@@ -1316,193 +1314,6 @@ button:focus-visible {
 .mt-3 { margin-top: 1rem; }
 .mt-4 { margin-top: 1.5rem; }
 .mt-5 { margin-top: 2rem; }
-
-/* ==========================================================================
-   Creative Works Section (3x2 Editorial Gallery + Lightbox)
-   ========================================================================== */
-.creative {
-    background: var(--bg-secondary);
-    border-top: 1px solid var(--border-light);
-}
-
-.creative-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-}
-
-@media (max-width: 992px) {
-    .creative-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 576px) {
-    .creative-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.creative-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: #FFFFFF;
-    border-radius: 4px;
-}
-
-.creative-card:hover {
-    transform: translateY(-4px);
-}
-
-.creative-img-wrap {
-    position: relative;
-    overflow: hidden;
-    width: 100%;
-    aspect-ratio: 4/5;
-    background: #F4F2F8;
-}
-
-.creative-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s ease;
-}
-
-.creative-card:hover .creative-img-wrap img {
-    transform: scale(1.05);
-}
-
-.creative-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(20, 20, 24, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-
-.creative-card:hover .creative-overlay {
-    opacity: 1;
-}
-
-.creative-content {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-    justify-content: space-between;
-}
-
-.creative-content h3 {
-    font-size: 0.95rem;
-    color: var(--ink-dark);
-    margin-bottom: 0.4rem;
-}
-
-/* Gallery Modal & Lightbox */
-.creative-modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(20, 20, 24, 0.85);
-    backdrop-filter: blur(6px);
-    z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.creative-modal-overlay.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.gallery-modal-content {
-    max-width: 1150px;
-    width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 2.5rem;
-    position: relative;
-    background: #FFFFFF;
-    border-radius: 6px;
-}
-
-.creative-lightbox {
-    max-width: 900px;
-    width: 100%;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding: 1.5rem;
-    background: #FFFFFF;
-    border-radius: 6px;
-}
-
-.creative-modal-close,
-.zoom-btn {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-light);
-    color: var(--ink-dark);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    transition: all var(--transition-fast);
-}
-
-.creative-modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    z-index: 10;
-}
-
-.creative-modal-close:hover,
-.zoom-btn:hover {
-    background: var(--ink-dark);
-    color: #FFFFFF;
-    border-color: var(--ink-dark);
-}
-
-.lightbox-img-container {
-    width: 100%;
-    height: 68vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: auto;
-    background: #F6F5FA;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-}
-
-.lightbox-img-container img {
-    max-width: 100%;
-    max-height: 68vh;
-    object-fit: contain;
-    user-select: none;
-}
-
-.lightbox-info {
-    text-align: center;
-}
-
-.lightbox-info h2 {
-    font-family: var(--font-serif);
-    font-size: 1.4rem;
-    color: var(--ink-dark);
-}
 
 /* ==========================================================================
    Experience & Timeline Section
@@ -1571,7 +1382,7 @@ button:focus-visible {
 }
 
 .timeline-content h3 {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: 1.35rem;
     color: var(--ink-dark);
     margin-bottom: 0.25rem;
@@ -1632,7 +1443,7 @@ button:focus-visible {
 }
 
 .edu-header h3 {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: 1.25rem;
 }
 
@@ -1718,7 +1529,7 @@ button:focus-visible {
 }
 
 .contact-lavender-banner h2 {
-    font-family: var(--font-serif);
+    font-family: var(--font-heading);
     font-size: clamp(1.55rem, 2.8vw, 2.2rem);
     font-weight: 500;
     color: var(--ink-dark);
