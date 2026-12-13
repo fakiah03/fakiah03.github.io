@@ -2104,3 +2104,53 @@ button:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* Keep the hit targets together as Luna crosses the lower edge. */
+.luna-widget.luna-roam {
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(var(--luna-x, 0px));
+}
+.luna-roam .luna-bubble {
+    position: absolute;
+    left: var(--luna-panel-left, 0px);
+    bottom: calc(100% + 10px);
+    width: min(310px, calc(100vw - 24px));
+    max-height: 65vh;
+    overflow: auto;
+}
+.luna-patrol-control {
+    position: absolute;
+    right: -3px;
+    bottom: -2px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #d9c8ee;
+    background: #fbf6ff;
+    color: #542c82;
+    cursor: pointer;
+    font-size: 12px;
+    pointer-events: auto;
+    z-index: 1;
+}
+.luna-patrol-control[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .luna-roam.is-travelling .luna-motion { animation: lunaWalkStep 440ms ease-in-out infinite; }
+    .luna-roam.is-travelling .luna-motion { scale: var(--luna-facing, 1) 1; }
+    .luna-roam.is-travelling:is(:hover, :focus-within, [data-paused]) .luna-motion {
+        animation-play-state: paused;
+    }
+}
+@keyframes lunaWalkStep {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    35% { transform: translateY(-6px) rotate(2deg); }
+    70% { transform: translateY(-2px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .luna-widget.luna-roam { transform: none; }
+    .luna-patrol-control { display: none; }
+}

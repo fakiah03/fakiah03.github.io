@@ -1953,7 +1953,7 @@
     </footer>
 
     <!-- Floating Interactive Mascot Widget (Luna) -->
-    <aside class="luna-widget" id="luna-widget" aria-label="Ask Luna about Fakiah">
+    <aside class="luna-widget luna-roam" id="luna-widget" aria-label="Ask Luna about Fakiah">
         <button class="luna-avatar-btn" id="luna-toggle" type="button" aria-expanded="false" aria-controls="luna-bubble" title="Chat with Luna">
             <span class="luna-motion">
                 <img src="assets/images/luna-mascot.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
@@ -1965,6 +1965,7 @@
             </span>
         </button>
 
+        <button type="button" class="luna-patrol-control" aria-label="Pause Luna's walk" title="Pause Luna's walk" aria-pressed="false" hidden>Ⅱ</button>
         <div class="luna-bubble" id="luna-bubble" role="dialog" aria-label="Luna's notes about Fakiah" hidden>
             <button class="luna-close" id="luna-close" type="button" aria-label="Close Luna's message">&times;</button>
             <p class="luna-reply" id="luna-reply">That’s my human! Fakiah is a Computer Science grad &amp; Software Developer who builds web systems and automates workflows. I guard her keyboard.</p>
@@ -1988,5 +1989,6 @@
     <script src="assets/js/main.js"></script>
     <script src="assets/js/animation.js"></script>
     <script src="assets/js/filter.js"></script>
+    <script src="assets/js/luna-roam.js"></script>
 </body>
 </html>
