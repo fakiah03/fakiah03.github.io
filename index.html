@@ -1951,6 +1951,30 @@
         </div>
     </footer>
 
+    <!-- Floating Interactive Mascot Widget (Luna) -->
+    <aside class="luna-widget" id="luna-widget" aria-label="Ask Luna about Fakiah">
+        <button class="luna-avatar-btn" id="luna-toggle" type="button" aria-expanded="false" aria-controls="luna-bubble" title="Chat with Luna">
+            <img src="assets/images/luna-mascot.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
+        </button>
+
+        <div class="luna-bubble" id="luna-bubble" role="dialog" aria-label="Luna's notes about Fakiah" hidden>
+            <button class="luna-close" id="luna-close" type="button" aria-label="Close Luna's message">&times;</button>
+            <p class="luna-reply" id="luna-reply">That’s my human! Fakiah is a Computer Science grad &amp; Software Developer who builds web systems and automates workflows. I guard her keyboard.</p>
+            <div class="luna-select-wrap">
+                <label class="sr-only" for="luna-question">Ask Luna about Fakiah</label>
+                <select id="luna-question" class="luna-select">
+                    <option value="">Ask Luna about Fakiah...</option>
+                    <option value="who">Who is Fakiah?</option>
+                    <option value="intern">What did she do at ADDAR GLOBAL?</option>
+                    <option value="stack">What tech stack does she use?</option>
+                    <option value="projects">Which project should I see first?</option>
+                    <option value="hire">Is she open for full-time roles?</option>
+                    <option value="contact">How can I contact her?</option>
+                </select>
+            </div>
+        </div>
+    </aside>
+
     <!-- Scripts -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="assets/js/main.js"></script>

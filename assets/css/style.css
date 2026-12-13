@@ -1802,6 +1802,165 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   Floating Interactive Mascot Widget (Luna)
+   ========================================================================== */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.luna-widget {
+    position: fixed;
+    left: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.65rem;
+    pointer-events: none;
+}
+
+.luna-avatar-btn {
+    pointer-events: auto;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex: none;
+    filter: drop-shadow(0 8px 16px rgba(107, 78, 155, 0.25));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.luna-avatar-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: auto;
+}
+
+.luna-avatar-btn:hover {
+    transform: translateY(-4px) scale(1.06);
+    filter: drop-shadow(0 12px 22px rgba(107, 78, 155, 0.36));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .luna-avatar-btn {
+        animation: lunaFloat 3.6s ease-in-out infinite;
+    }
+    .luna-avatar-btn:hover {
+        animation: none;
+    }
+}
+
+@keyframes lunaFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.luna-bubble {
+    pointer-events: auto;
+    position: relative;
+    width: min(310px, calc(100vw - 115px));
+    background: #FAF9FC;
+    border: 1px solid #DDD6EC;
+    border-top: 2.5px solid var(--accent-purple);
+    border-radius: 10px;
+    padding: 1.05rem 1.05rem 0.95rem;
+    box-shadow: 0 14px 36px rgba(20, 20, 24, 0.14);
+    color: var(--ink-dark);
+    animation: lunaPop 0.22s ease;
+}
+
+.luna-bubble[hidden] {
+    display: none;
+}
+
+@keyframes lunaPop {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.luna-close {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.65rem;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.luna-close:hover {
+    background: var(--bg-lavender-soft);
+    color: var(--ink-dark);
+}
+
+.luna-reply {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ink-dark);
+    padding-right: 1.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.luna-select {
+    width: 100%;
+    padding: 0.58rem 0.75rem;
+    border: 1.5px solid var(--accent-purple);
+    border-radius: 6px;
+    background: #FFFFFF;
+    color: var(--ink-dark);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.luna-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(107, 78, 155, 0.18);
+}
+
+@media (max-width: 576px) {
+    .luna-widget {
+        left: 0.75rem;
+        bottom: 0.75rem;
+        gap: 0.45rem;
+    }
+    .luna-avatar-btn {
+        width: 58px;
+        height: 58px;
+    }
+    .luna-bubble {
+        width: calc(100vw - 92px);
+    }
+}
+
+/* ==========================================================================
    Responsive Adjustments
    ========================================================================== */
 @media (max-width: 992px) {

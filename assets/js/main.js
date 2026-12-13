@@ -165,5 +165,49 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
-    
+
+    // 9. Interactive Floating Mascot Widget (Luna)
+    const lunaToggle = document.getElementById('luna-toggle');
+    const lunaBubble = document.getElementById('luna-bubble');
+    const lunaClose = document.getElementById('luna-close');
+    const lunaReply = document.getElementById('luna-reply');
+    const lunaSelect = document.getElementById('luna-question');
+
+    if (lunaToggle && lunaBubble && lunaReply && lunaSelect) {
+        const lunaAnswers = {
+            who: "That’s my human! Siti Norufakiah is a Computer Science grad from UiTM Machang who turns messy manual work into clean web apps and automated systems.",
+            intern: "As an IT & AI Operations Intern at ADDAR GLOBAL, she migrated legacy Excel data to MySQL with Python ETL, built CRM & SleekFlow AI workflows, and launched a homestay booking platform!",
+            stack: "Her favorite toolkit: PHP, Python, JavaScript, MySQL, DigitalOcean, Laragon, SleekFlow, ToyyibPay/Billplz APIs, and AI-assisted prototyping.",
+            projects: "Start with #01 Enterprise CRM Analytics, #02 PayLens AI (ML payroll forecasting), or #04 THE RISE BY ADDAR — click any screenshot to flip through the UI screens!",
+            hire: "Yes! She’s open for full-time Software Developer, Data Analyst, or Full-Stack roles — on-site, hybrid, remote, or relocation.",
+            contact: "Email her at fakiahadnan@gmail.com, call +60 10-371-8996, or connect on LinkedIn & GitHub in the footer. She replies fast!"
+        };
+
+        const setBubbleOpen = (open) => {
+            lunaBubble.hidden = !open;
+            lunaToggle.setAttribute('aria-expanded', String(open));
+        };
+
+        lunaToggle.addEventListener('click', () => {
+            setBubbleOpen(lunaBubble.hidden);
+        });
+
+        if (lunaClose) {
+            lunaClose.addEventListener('click', () => setBubbleOpen(false));
+        }
+
+        lunaSelect.addEventListener('change', () => {
+            const key = lunaSelect.value;
+            if (key && lunaAnswers[key]) {
+                lunaReply.textContent = lunaAnswers[key];
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lunaBubble.hidden) {
+                setBubbleOpen(false);
+            }
+        });
+    }
+
 });
