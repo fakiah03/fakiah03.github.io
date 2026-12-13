@@ -1955,7 +1955,14 @@
     <!-- Floating Interactive Mascot Widget (Luna) -->
     <aside class="luna-widget" id="luna-widget" aria-label="Ask Luna about Fakiah">
         <button class="luna-avatar-btn" id="luna-toggle" type="button" aria-expanded="false" aria-controls="luna-bubble" title="Chat with Luna">
-            <img src="assets/images/luna-mascot.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
+            <span class="luna-motion">
+                <img src="assets/images/luna-mascot.png" alt="Luna, Fakiah's purple pixel cat mascot" width="72" height="72">
+                <svg class="luna-lids" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false">
+                    <path fill="#e9c7f8" d="M392 478Q399 473 405 454L406 437L415 427L431 423Q458 398 483 402Q513 403 524 439Q545 487 514 503Q465 524 428 509Q411 504 404 496Z"/>
+                    <path fill="#e9c7f8" d="M622 420Q619 389 644 368Q660 356 686 360L704 358L709 372L724 378L717 390L733 397L722 411Q727 443 702 456Q661 468 638 452Q628 443 622 420Z"/>
+                    <path fill="none" stroke="#472751" stroke-width="10" stroke-linecap="round" d="M416 467Q458 488 511 448M634 419Q674 445 715 407"/>
+                </svg>
+            </span>
         </button>
 
         <div class="luna-bubble" id="luna-bubble" role="dialog" aria-label="Luna's notes about Fakiah" hidden>
