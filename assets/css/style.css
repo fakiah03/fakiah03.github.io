@@ -330,9 +330,34 @@ button:focus-visible {
     padding: clamp(2.5rem, 5vw, 4.25rem) 0;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-cursor-light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background:
+        radial-gradient(250px circle at var(--nx, 50%) var(--ny, 50%), rgba(222, 186, 248, 0.7), transparent 100%),
+        radial-gradient(390px circle at var(--fx, 52%) var(--fy, 52%), rgba(178, 156, 241, 0.34), transparent 100%);
+}
+
+.hero-cursor-light.on {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-cursor-light {
+        display: none;
+    }
 }
 
 .hero-container {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
     gap: clamp(2rem, 5vw, 4rem);

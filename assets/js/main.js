@@ -262,4 +262,52 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // 10. Dual-Layer Smooth Lavender Cursor Spotlight in Hero Section
+    const heroSection = document.querySelector('.hero');
+    const heroLight = document.querySelector('.hero-cursor-light');
+    if (heroSection && heroLight) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+        let x, y, nx, ny, fx, fy, frame = 0;
+
+        function drawHeroLight() {
+            frame = 0;
+            nx += (x - nx) * 0.25;
+            ny += (y - ny) * 0.25;
+            fx += (x - fx) * 0.12;
+            fy += (y - fy) * 0.12;
+            heroLight.style.setProperty('--nx', `${nx}px`);
+            heroLight.style.setProperty('--ny', `${ny}px`);
+            heroLight.style.setProperty('--fx', `${fx}px`);
+            heroLight.style.setProperty('--fy', `${fy}px`);
+            if (Math.abs(x - fx) + Math.abs(y - fy) > 0.3) {
+                frame = requestAnimationFrame(drawHeroLight);
+            }
+        }
+
+        function stopHeroLight() {
+            heroLight.classList.remove('on');
+            cancelAnimationFrame(frame);
+            frame = 0;
+            nx = undefined;
+        }
+
+        heroSection.addEventListener('pointermove', (e) => {
+            if (reducedMotion.matches || !finePointer.matches || e.pointerType !== 'mouse') return;
+            const rect = heroSection.getBoundingClientRect();
+            x = e.clientX - rect.left;
+            y = e.clientY - rect.top;
+            if (nx === undefined) {
+                nx = fx = x;
+                ny = fy = y;
+            }
+            heroLight.classList.add('on');
+            if (!frame) frame = requestAnimationFrame(drawHeroLight);
+        }, { passive: true });
+
+        heroSection.addEventListener('pointerleave', stopHeroLight);
+        reducedMotion.addEventListener('change', stopHeroLight);
+        finePointer.addEventListener('change', stopHeroLight);
+    }
+
 });
