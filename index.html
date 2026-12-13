@@ -14,10 +14,10 @@
     <meta property="og:description" content="Premium Developer Portfolio">
     <meta property="og:type" content="website">
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -29,31 +29,41 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animation.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/hero-kawaii.css">
     <link rel="stylesheet" href="assets/css/luna-mascot.css">
 </head>
-<body class="editorial-theme">
+<body class="editorial-theme kawaii-purple-theme">
 
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress-bar"></div>
 
-    <!-- Header / Navbar -->
-    <header class="header">
-        <nav class="navbar container" aria-label="Main navigation">
-            <a href="#home" class="logo" aria-label="Siti Norufakiah, home">
-                <img src="assets/images/fakiah-wordmark-formal.png" class="logo-wordmark" alt="Fakiah" width="2172" height="724">
+    <!-- Floating Pill-Shaped Glassmorphism Navbar -->
+    <header class="header kawaii-header">
+        <nav class="navbar kawaii-navbar" aria-label="Main navigation">
+            <a href="#home" class="logo kawaii-logo" aria-label="Siti Norufakiah, home">
+                <img src="assets/images/fakiah-personal-logo.png" class="kawaii-brand-logo" alt="Fakiah Personal Logo" width="44" height="44">
+                <span class="kawaii-brand-name">Fakiah<span class="brand-sparkle" aria-hidden="true">✦</span></span>
             </a>
-            <ul class="nav-links" id="main-nav">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Work</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#creative">Creative</a></li>
-                <li><a href="#contact">Contact</a></li>
+
+            <span class="nav-divider" aria-hidden="true"></span>
+
+            <ul class="nav-links kawaii-nav-links" id="main-nav">
+                <li><a href="#home" class="active"><i data-lucide="home" aria-hidden="true"></i><span>Home</span></a></li>
+                <li><a href="#about"><i data-lucide="user" aria-hidden="true"></i><span>About</span></a></li>
+                <li><a href="#projects"><i data-lucide="briefcase" aria-hidden="true"></i><span>Work</span></a></li>
+                <li><a href="#skills"><i data-lucide="layers" aria-hidden="true"></i><span>Skills</span></a></li>
+                <li><a href="#experience"><i data-lucide="award" aria-hidden="true"></i><span>Experience</span></a></li>
+                <li><a href="#creative"><i data-lucide="palette" aria-hidden="true"></i><span>Creative</span></a></li>
+                <li><a href="#contact"><i data-lucide="mail" aria-hidden="true"></i><span>Contact</span></a></li>
             </ul>
+
             <div class="nav-actions">
-                <a href="#contact" class="btn-resume">Let's Talk <span aria-hidden="true">&rarr;</span></a>
-                <button class="hamburger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
+                <a href="#contact" class="kawaii-cta-btn">
+                    <i data-lucide="paw-print" class="paw-ic" aria-hidden="true"></i>
+                    <span>Let's Talk</span>
+                    <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+                <button class="hamburger kawaii-hamburger" type="button" aria-label="Menu" aria-controls="main-nav" aria-expanded="false">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -63,24 +73,226 @@
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="home" class="hero">
+        <!-- Hero Section: Pastel Purple Kawaii-Editorial + Interactive Hanging ID Card -->
+        <section id="home" class="hero kawaii-hero">
+            <!-- Soft Lavender Cursor Spotlight -->
             <div class="hero-cursor-light" aria-hidden="true"></div>
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <p class="hero-subtitle">Siti Norufakiah Adnan</p>
-                    <h1 class="hero-title">Software Developer <span>&amp; Data Analyst</span></h1>
-                    <p class="hero-desc">I build full-stack web applications and automate data and CRM workflows.</p>
-                    <div class="hero-btns">
-                        <a href="#projects" class="hero-primary">View My Work <span aria-hidden="true">&rarr;</span></a>
-                        <a href="assets/downloads/resume.pdf" class="hero-resume" download>Download CV <span aria-hidden="true">&darr;</span></a>
+
+            <!-- Organic Ambient Blobs, Low-Opacity Paw Prints & Floating Sparkles -->
+            <div class="kawaii-bg-decor" aria-hidden="true">
+                <div class="bg-blob bg-blob-1"></div>
+                <div class="bg-blob bg-blob-2"></div>
+                <div class="bg-blob bg-blob-3"></div>
+                <svg class="bg-paw bg-paw-1" viewBox="0 0 64 64" width="46" height="46"><g fill="currentColor"><ellipse cx="18" cy="24" rx="6" ry="8" transform="rotate(-18 18 24)"/><ellipse cx="32" cy="18" rx="6" ry="8"/><ellipse cx="46" cy="24" rx="6" ry="8" transform="rotate(18 46 24)"/><path d="M18 42c0-7 6.5-12 14-12s14 5 14 12c0 6-5 9-10 8-2.5-.5-5.5-.5-8 0-5 1-10-2-10-8z"/></g></svg>
+                <svg class="bg-paw bg-paw-2" viewBox="0 0 64 64" width="34" height="34"><g fill="currentColor"><ellipse cx="18" cy="24" rx="6" ry="8" transform="rotate(-18 18 24)"/><ellipse cx="32" cy="18" rx="6" ry="8"/><ellipse cx="46" cy="24" rx="6" ry="8" transform="rotate(18 46 24)"/><path d="M18 42c0-7 6.5-12 14-12s14 5 14 12c0 6-5 9-10 8-2.5-.5-5.5-.5-8 0-5 1-10-2-10-8z"/></g></svg>
+                <svg class="bg-paw bg-paw-3" viewBox="0 0 64 64" width="28" height="28"><g fill="currentColor"><ellipse cx="18" cy="24" rx="6" ry="8" transform="rotate(-18 18 24)"/><ellipse cx="32" cy="18" rx="6" ry="8"/><ellipse cx="46" cy="24" rx="6" ry="8" transform="rotate(18 46 24)"/><path d="M18 42c0-7 6.5-12 14-12s14 5 14 12c0 6-5 9-10 8-2.5-.5-5.5-.5-8 0-5 1-10-2-10-8z"/></g></svg>
+                <span class="bg-sparkle sp-1">✦</span>
+                <span class="bg-sparkle sp-2">✧</span>
+                <span class="bg-sparkle sp-3">✦</span>
+            </div>
+
+            <div class="container hero-container kawaii-hero-grid">
+                <!-- Left Column: Editorial Typography & Actions -->
+                <div class="hero-content kawaii-hero-left">
+                    <div class="kawaii-intro-badge hero-stagger">
+                        <span aria-hidden="true">✦</span>
+                        <span>SITI NORUFAKIAH ADNAN</span>
+                        <span aria-hidden="true">✦</span>
+                    </div>
+
+                    <h1 class="kawaii-hero-title hero-stagger">
+                        <span class="title-line-main">Software Developer</span>
+                        <span class="title-line-accent">
+                            <span class="gradient-italic">&amp; Data Analyst</span>
+                            <!-- Decorative Curved Underline + Small Paw Print -->
+                            <svg class="title-curve-svg" viewBox="0 0 360 36" fill="none" aria-hidden="true">
+                                <path d="M8 20 C 95 6, 210 6, 318 22" stroke="url(#curveGrad)" stroke-width="4.5" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="curveGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#C4B5FD"/>
+                                        <stop offset="55%" stop-color="#9333EA"/>
+                                        <stop offset="100%" stop-color="#A855F7"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Cute Paw at the end of underline -->
+                                <g transform="translate(328, 6) rotate(14)" fill="#9333EA">
+                                    <circle cx="4" cy="6" r="2.6"/>
+                                    <circle cx="11" cy="3" r="2.8"/>
+                                    <circle cx="18" cy="6" r="2.6"/>
+                                    <ellipse cx="11" cy="14" rx="6.2" ry="5"/>
+                                </g>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p class="kawaii-hero-desc hero-stagger">
+                        I build full-stack web applications and automate data and CRM workflows.
+                    </p>
+
+                    <div class="kawaii-hero-btns hero-stagger">
+                        <a href="#projects" class="btn-kawaii-primary">
+                            <i data-lucide="monitor" aria-hidden="true"></i>
+                            <span>View My Work</span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a href="assets/downloads/resume.pdf" class="btn-kawaii-secondary" download>
+                            <i data-lucide="download" aria-hidden="true"></i>
+                            <span>Download CV</span>
+                            <span aria-hidden="true">&darr;</span>
+                        </a>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <div class="image-wrapper">
-                        <img src="assets/images/profile/profile-lavender.jpg" alt="Portrait of Siti Norufakiah Adnan at her lavender workspace" fetchpriority="high">
+
+                <!-- Right Column: Interactive Hanging ID Card, Elastic Lanyard & 2 Cute Cats -->
+                <div class="kawaii-hero-right">
+                    <!-- Large Low-Opacity Cat-Head Outline Behind Card -->
+                    <svg class="cat-backdrop-outline" viewBox="0 0 420 380" fill="none" aria-hidden="true">
+                        <path d="M82 145 L62 42 C60 28 74 20 86 28 L162 82 C192 72 228 72 258 82 L334 28 C346 20 360 28 358 42 L338 145 C368 182 378 232 362 280 C342 338 282 364 210 364 C138 364 78 338 58 280 C42 232 52 182 82 145 Z" fill="rgba(233, 213, 255, 0.34)" stroke="rgba(255, 255, 255, 0.85)" stroke-width="5"/>
+                    </svg>
+
+                    <!-- Interactive Lanyard Stage -->
+                    <div class="lanyard-stage" id="lanyard-stage">
+                        <!-- Dynamic Elastic SVG Lanyard Strap + Paw Pattern -->
+                        <svg class="lanyard-svg" id="lanyard-svg" viewBox="0 0 440 540" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#7E22CE"/>
+                                    <stop offset="50%" stop-color="#9333EA"/>
+                                    <stop offset="100%" stop-color="#A855F7"/>
+                                </linearGradient>
+                                <linearGradient id="strapLoopGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#A855F7"/>
+                                    <stop offset="55%" stop-color="#7E22CE"/>
+                                    <stop offset="100%" stop-color="#581C87"/>
+                                </linearGradient>
+                                <pattern id="pawPattern" width="32" height="36" patternUnits="userSpaceOnUse">
+                                    <g fill="rgba(255,255,255,0.72)" transform="translate(8,8) scale(0.5)">
+                                        <circle cx="8" cy="10" r="3.2"/>
+                                        <circle cx="16" cy="6" r="3.4"/>
+                                        <circle cx="24" cy="10" r="3.2"/>
+                                        <ellipse cx="16" cy="20" rx="7.5" ry="6"/>
+                                    </g>
+                                </pattern>
+                            </defs>
+                            <!-- Soft decorative trailing ribbon loop behind the card -->
+                            <path id="lanyard-loop-back" d="M220 112 C 350 96, 382 260, 326 430" stroke="url(#strapLoopGrad)" stroke-width="26" stroke-linecap="round" fill="none" opacity="0.92"/>
+                            <path id="lanyard-loop-paws" d="M220 112 C 350 96, 382 260, 326 430" stroke="url(#pawPattern)" stroke-width="22" stroke-linecap="round" fill="none" opacity="0.7"/>
+                            <!-- Main Elastic Hanging Strap (updated live by lanyard.js) -->
+                            <path id="lanyard-strap-left" d="M196 -10 Q 204 54, 214 114" stroke="url(#strapGrad)" stroke-width="20" stroke-linecap="round" fill="none"/>
+                            <path id="lanyard-strap-right" d="M244 -10 Q 236 54, 226 114" stroke="url(#strapGrad)" stroke-width="20" stroke-linecap="round" fill="none"/>
+                            <path id="lanyard-paws-left" d="M196 -10 Q 204 54, 214 114" stroke="url(#pawPattern)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                            <path id="lanyard-paws-right" d="M244 -10 Q 236 54, 226 114" stroke="url(#pawPattern)" stroke-width="16" stroke-linecap="round" fill="none"/>
+                        </svg>
+
+                        <!-- Draggable Physics-Driven Card Assembly -->
+                        <div class="id-card-rig" id="id-card-rig" tabindex="0" role="region" aria-label="Interactive Portfolio ID Card — drag to swing">
+                            <!-- Metallic Swivel Clasp -->
+                            <div class="lanyard-clasp" aria-hidden="true">
+                                <div class="clasp-ring"></div>
+                                <div class="clasp-hook"></div>
+                                <div class="clasp-strap-tab">
+                                    <i data-lucide="paw-print"></i>
+                                </div>
+                            </div>
+
+                            <!-- Transparent Lavender Cat-Ear ID Card Holder -->
+                            <div class="id-card-holder" id="id-card-holder">
+                                <!-- Cute Cat-Ear Top Corners -->
+                                <div class="holder-ear holder-ear-left" aria-hidden="true"><span></span></div>
+                                <div class="holder-ear holder-ear-right" aria-hidden="true"><span></span></div>
+                                <!-- Glossy Glass Reflection Overlay -->
+                                <div class="holder-glare" aria-hidden="true"></div>
+
+                                <!-- Inner Pastel Purple Personal Branded ID Card -->
+                                <div class="id-card-inner">
+                                    <div class="id-card-top">
+                                        <img src="assets/images/fakiah-personal-logo.png" alt="Fakiah Personal Logo" class="id-card-logo">
+                                        <span class="id-badge-pill">PORTFOLIO ID</span>
+                                    </div>
+
+                                    <div class="id-photo-frame">
+                                        <img src="assets/images/profile/profile-blazer.png" alt="Siti Norufakiah Adnan" fetchpriority="high" draggable="false">
+                                    </div>
+
+                                    <div class="id-card-details">
+                                        <h2 class="id-name">SITI NORUFAKIAH ADNAN</h2>
+                                        <p class="id-role">Software Developer<br>&amp; Data Analyst</p>
+                                        <p class="id-tagline">Creative Mind • Tech Enthusiast</p>
+                                    </div>
+
+                                    <div class="id-card-footer" aria-hidden="true">
+                                        <span class="id-code-sym">&lt;/&gt;</span>
+                                        <div class="id-barcode">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <span class="id-paw-mini">🐾</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Hint -->
+                        <span class="lanyard-hint" id="lanyard-hint" aria-hidden="true">✦ Drag card to swing</span>
+
+                        <!-- Cat 1: Happy Sitting Purple-and-White Cat Beside ID Card -->
+                        <div class="hero-cat hero-cat-sitting" aria-hidden="true">
+                            <span class="cat-heart">♡</span>
+                            <svg viewBox="0 0 120 110" width="96" height="88">
+                                <!-- Wagging Tail -->
+                                <path class="cat-tail" d="M26 86 C 8 82, 6 58, 18 52 C 25 49, 28 57, 22 64 C 17 70, 22 76, 30 78" fill="#D8B4FE" stroke="#581C87" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Body -->
+                                <ellipse cx="62" cy="82" rx="34" ry="22" fill="#FFFFFF" stroke="#581C87" stroke-width="3"/>
+                                <!-- Head -->
+                                <path d="M32 52 L28 22 L48 34 C56 30 68 30 76 34 L96 22 L92 52 C98 64 94 80 78 86 C68 90 56 90 46 86 C30 80 26 64 32 52 Z" fill="#FFFFFF" stroke="#581C87" stroke-width="3" stroke-linejoin="round"/>
+                                <!-- Pastel Purple Ear & Forehead Patches -->
+                                <path d="M31 27 L44 35 L33 46 Z" fill="#F5D0FE"/>
+                                <path d="M93 27 L80 35 L91 46 Z" fill="#F5D0FE"/>
+                                <path d="M48 33 Q62 28 76 33 Q70 46 62 44 Q54 46 48 33 Z" fill="#C4B5FD"/>
+                                <!-- Happy Blinking Eyes -->
+                                <g class="cat-eyes-blink">
+                                    <path d="M44 58 Q49 52 54 58" fill="none" stroke="#301442" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M70 58 Q75 52 80 58" fill="none" stroke="#301442" stroke-width="3" stroke-linecap="round"/>
+                                </g>
+                                <!-- Rosy Cheeks & Smile -->
+                                <ellipse cx="42" cy="65" rx="5" ry="3" fill="#F9A8D4" opacity="0.7"/>
+                                <ellipse cx="82" cy="65" rx="5" ry="3" fill="#F9A8D4" opacity="0.7"/>
+                                <path d="M58 64 Q62 69 66 64" fill="none" stroke="#581C87" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- Little Paws Resting -->
+                                <ellipse cx="47" cy="96" rx="9" ry="6" fill="#FFFFFF" stroke="#581C87" stroke-width="2.8"/>
+                                <ellipse cx="77" cy="96" rx="9" ry="6" fill="#FFFFFF" stroke="#581C87" stroke-width="2.8"/>
+                            </svg>
+                        </div>
+
+                        <!-- Cat 2: Sleeping Purple-and-White Cat Near Bottom-Right -->
+                        <div class="hero-cat hero-cat-sleeping" aria-hidden="true">
+                            <span class="sleep-z z1">z</span>
+                            <span class="sleep-z z2">z</span>
+                            <span class="sleep-z z3">Z</span>
+                            <svg class="cat-sleep-body" viewBox="0 0 110 75" width="88" height="60">
+                                <!-- Curled Sleeping Body -->
+                                <path d="M18 58 C 14 38, 34 26, 62 28 C 86 30, 98 44, 94 58 C 91 66, 22 66, 18 58 Z" fill="#FFFFFF" stroke="#581C87" stroke-width="3"/>
+                                <!-- Lavender Back Stripes -->
+                                <path d="M56 29 Q64 42 58 50 M68 30 Q75 42 70 50" stroke="#C4B5FD" stroke-width="5" stroke-linecap="round"/>
+                                <!-- Sleeping Head -->
+                                <path d="M20 46 L18 26 L32 34 C38 32 46 32 52 34 L62 26 L60 46 C62 56 54 64 40 64 C26 64 18 56 20 46 Z" fill="#FFFFFF" stroke="#581C87" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M21 30 L30 35 L23 41 Z" fill="#F5D0FE"/>
+                                <path d="M59 30 L50 35 L57 41 Z" fill="#F5D0FE"/>
+                                <!-- Closed Peaceful Eyes -->
+                                <path d="M29 49 Q33 53 37 49 M44 49 Q48 53 52 49" fill="none" stroke="#581C87" stroke-width="2.5" stroke-linecap="round"/>
+                                <ellipse cx="28" cy="54" rx="4" ry="2.2" fill="#F9A8D4" opacity="0.65"/>
+                                <ellipse cx="53" cy="54" rx="4" ry="2.2" fill="#F9A8D4" opacity="0.65"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Layered Pastel Lavender Waves at Bottom of Hero -->
+            <div class="hero-waves" aria-hidden="true">
+                <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+                    <path d="M0,48 C240,104 480,8 760,56 C1040,104 1260,30 1440,54 L1440,110 L0,110 Z" fill="rgba(233, 213, 255, 0.42)"/>
+                    <path d="M0,72 C320,24 620,106 960,64 C1180,38 1340,74 1440,66 L1440,110 L0,110 Z" fill="#FAF7FF"/>
+                </svg>
             </div>
         </section>
 
@@ -1980,10 +2192,12 @@
     </aside>
 
     <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/animation.js"></script>
     <script src="assets/js/filter.js"></script>
+    <script src="assets/js/lanyard.js"></script>
     <script src="assets/js/luna-mascot.js"></script>
 </body>
 </html>
