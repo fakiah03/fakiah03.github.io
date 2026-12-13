@@ -188,7 +188,59 @@ document.addEventListener('DOMContentLoaded', () => {
             lunaToggle.setAttribute('aria-expanded', String(open));
         };
 
+        const symbols = ['💜', '✨', '🐾', '✦', '♡'];
+        let lastHoverBurst = 0;
+
+        function spawnLunaEffect(count = 5, withMeow = false) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('span');
+                p.className = 'luna-particle';
+                p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const dx = (Math.random() - 0.5) * 76;
+                const dy = -(38 + Math.random() * 44);
+                const rot = (Math.random() - 0.5) * 40;
+                p.style.setProperty('--dx', `${dx.toFixed(0)}px`);
+                p.style.setProperty('--dy', `${dy.toFixed(0)}px`);
+                p.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+                p.style.animationDelay = `${i * 45}ms`;
+                lunaToggle.appendChild(p);
+                setTimeout(() => p.remove(), 1050);
+            }
+
+            if (withMeow) {
+                const tag = document.createElement('span');
+                tag.className = 'luna-particle luna-meow-tag';
+                tag.textContent = 'Meow! ♡';
+                tag.style.setProperty('--dx', '14px');
+                tag.style.setProperty('--dy', '-66px');
+                tag.style.setProperty('--rot', '-4deg');
+                lunaToggle.appendChild(tag);
+                setTimeout(() => tag.remove(), 1050);
+            }
+        }
+
+        function triggerBoop() {
+            lunaToggle.classList.remove('is-booped');
+            void lunaToggle.offsetWidth; // restart jump animation
+            lunaToggle.classList.add('is-booped');
+            setTimeout(() => lunaToggle.classList.remove('is-booped'), 580);
+        }
+
+        // Sparkle effect when cursor hovers / touches Luna
+        lunaToggle.addEventListener('pointerenter', () => {
+            const now = Date.now();
+            if (now - lastHoverBurst > 500) {
+                lastHoverBurst = now;
+                spawnLunaEffect(3, false);
+            }
+        });
+
+        // Happy jump + hearts + Meow! burst on click / tap
         lunaToggle.addEventListener('click', () => {
+            triggerBoop();
+            spawnLunaEffect(6, true);
             setBubbleOpen(lunaBubble.hidden);
         });
 

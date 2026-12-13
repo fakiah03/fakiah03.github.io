@@ -1829,15 +1829,18 @@ button:focus-visible {
 
 .luna-avatar-btn {
     pointer-events: auto;
-    width: 72px;
-    height: 72px;
+    position: relative;
+    width: 76px;
+    height: 76px;
     padding: 0;
     border: none;
     background: transparent;
     cursor: pointer;
     flex: none;
+    transform-origin: center bottom;
     filter: drop-shadow(0 8px 16px rgba(107, 78, 155, 0.25));
-    transition: transform 0.25s ease, filter 0.25s ease;
+    transition: filter 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .luna-avatar-btn img {
@@ -1845,25 +1848,105 @@ button:focus-visible {
     height: 100%;
     object-fit: contain;
     image-rendering: auto;
+    pointer-events: none;
 }
 
 .luna-avatar-btn:hover {
-    transform: translateY(-4px) scale(1.06);
-    filter: drop-shadow(0 12px 22px rgba(107, 78, 155, 0.36));
+    filter: drop-shadow(0 12px 24px rgba(124, 92, 191, 0.45));
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    /* Lively idle bobbing, gentle sway & playful head tilt */
     .luna-avatar-btn {
-        animation: lunaFloat 3.6s ease-in-out infinite;
+        animation: lunaIdlePlay 3.2s ease-in-out infinite;
     }
+    /* Excited wiggle-hop when hovered */
     .luna-avatar-btn:hover {
-        animation: none;
+        animation: lunaHoverWiggle 0.65s ease-in-out infinite;
+    }
+    /* Joyful squish-jump on tap/click */
+    .luna-avatar-btn.is-booped {
+        animation: lunaBoopJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 }
 
-@keyframes lunaFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+@keyframes lunaIdlePlay {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1, 1);
+    }
+    25% {
+        transform: translateY(-6px) rotate(-4deg) scale(1.02, 0.98);
+    }
+    50% {
+        transform: translateY(-2px) rotate(3deg) scale(0.99, 1.02);
+    }
+    75% {
+        transform: translateY(-7px) rotate(-2deg) scale(1.02, 0.99);
+    }
+}
+
+@keyframes lunaHoverWiggle {
+    0%, 100% {
+        transform: translateY(-4px) rotate(0deg) scale(1.06);
+    }
+    25% {
+        transform: translateY(-10px) rotate(-7deg) scale(1.1, 1.04);
+    }
+    50% {
+        transform: translateY(-5px) rotate(0deg) scale(1.08, 1.02);
+    }
+    75% {
+        transform: translateY(-10px) rotate(7deg) scale(1.1, 1.04);
+    }
+}
+
+@keyframes lunaBoopJump {
+    0%   { transform: translateY(0) scale(1, 1); }
+    20%  { transform: translateY(4px) scale(1.16, 0.84); }
+    50%  { transform: translateY(-18px) rotate(-6deg) scale(0.94, 1.12); }
+    75%  { transform: translateY(2px) rotate(4deg) scale(1.06, 0.94); }
+    100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+}
+
+/* Cute floating hearts, sparkles & meow particles on touch/hover/click */
+.luna-particle {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    pointer-events: none;
+    user-select: none;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent-purple);
+    z-index: 1210;
+    animation: lunaParticleFloat 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.luna-meow-tag {
+    font-size: 0.7rem;
+    font-family: var(--font-body);
+    background: #FFFFFF;
+    color: var(--accent-purple);
+    border: 1px solid #DDD6EC;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(107, 78, 155, 0.18);
+    white-space: nowrap;
+}
+
+@keyframes lunaParticleFloat {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--dx, 0px) * 0.3), -12px) scale(1.15);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx, 0px)), var(--dy, -58px)) scale(0.85) rotate(var(--rot, 12deg));
+    }
 }
 
 .luna-bubble {
