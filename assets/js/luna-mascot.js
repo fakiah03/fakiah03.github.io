@@ -31,6 +31,7 @@ let x=0,dir=1, phase=0, state='idle', until=performance.now()+1200, time=0;
 let request=0, previous=0, hover=false, muted=false, happyUntil=0, edge=0;
 let needStretch=true, lastTouch=performance.now(), poseStart=lastTouch, manualWalk=false;
 let boxWidth=90, viewport=0, homeLeft=12;
+let drag=null, placedTop=null, suppressClick=false;
 function measure() {
  viewport=document.documentElement.clientWidth || innerWidth;
  boxWidth=button.offsetWidth || 90;
@@ -39,6 +40,19 @@ function measure() {
  homeLeft=demo?Math.max(12,(viewport-edge-boxWidth)/2):12;
  x=clamp(x,0,edge);
  root.style.setProperty('--luna-start',homeLeft+'px');
+ if(placedTop!==null) place(x,placedTop);
+}
+function place(left,top) {
+ const height=document.documentElement.clientHeight;
+ const space=height-button.offsetHeight;
+ x=clamp(left,0,edge);
+ placedTop=clamp(top,10,space-10);
+ root.classList.add('luna-placed');
+ root.classList.toggle('luna-below',placedTop<space/2);
+ root.style.setProperty('--luna-top',placedTop+'px');
+ root.style.setProperty('--luna-room',Math.max(0,Math.max(placedTop,space-placedTop)-20)+'px');
+ startPose('idle',performance.now(),1200);
+ position();
 }
 function position() {
  const panelWidth=Math.min(304,viewport-24);
@@ -95,7 +109,7 @@ function tick(now) {
  request=0;
  const dt=previous?clamp(now-previous,0,36):0;previous=now;
  if(!motion.matches&&!muted)time+=dt;
- const busy=hover||!panel.hidden||document.activeElement===button||now<happyUntil;
+ const busy=drag||placedTop!==null||hover||!panel.hidden||document.activeElement===button||now<happyUntil;
  if(!motion.matches&&!muted&&!busy) {
    if(state==='idle'&&now>=until){
      if(!manualWalk&&now-lastTouch>20000){startPose('sleep',now,0);}
@@ -124,6 +138,52 @@ function refresh() {
 function wake(now){
  lastTouch=now;
  if(state==='sleep'){needStretch=true;startPose('wake',now,600);}
+}
+if(!demo){
+ button.title='Click to chat, drag or use arrow keys to move, Home to resume roaming';
+ button.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||drag)return;
+   suppressClick=false;
+   drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,left:x,top:root.getBoundingClientRect().top};
+   button.setPointerCapture(e.pointerId);
+ });
+ button.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return;
+   const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+   if(!suppressClick&&Math.hypot(dx,dy)<6)return;
+   suppressClick=true;
+   root.classList.add('luna-dragging');
+   place(drag.left+dx,drag.top+dy);
+ });
+ function release(e){
+   if(drag?.id!==e.pointerId)return;
+   drag=null;
+   root.classList.remove('luna-dragging');
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release);
+ // Intercept the synthetic click after a drag before the existing chat handler.
+ button.addEventListener('click',e=>{
+   if(!suppressClick||e.detail===0)return;
+   e.stopImmediatePropagation();
+   e.preventDefault();
+   suppressClick=false;
+ },true);
+ button.addEventListener('keydown',e=>{
+   if(drag||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='Home'){
+     e.preventDefault();
+     placedTop=null;
+     root.classList.remove('luna-placed','luna-below');
+     root.style.removeProperty('--luna-room');
+     x=0;dir=1;wake(performance.now());refresh();
+     return;
+   }
+   const step=e.shiftKey?48:12;
+   const delta={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+   if(!delta)return;
+   e.preventDefault();
+   place(x+delta[0],root.getBoundingClientRect().top+delta[1]);
+ });
 }
 pause.addEventListener('click',()=>{muted=!muted;pause.textContent=muted?'▶':'Ⅱ';pause.setAttribute('aria-pressed',String(muted));refresh();});
 button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;wake(performance.now());}});
