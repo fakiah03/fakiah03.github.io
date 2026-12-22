@@ -483,13 +483,26 @@
                         </svg></em></h2>
                 </div>
                 <div class="work-filters" role="group" aria-label="Filter projects by category">
-                    <button type="button" aria-pressed="true" data-project-filter="all"><i data-lucide="layout-grid" aria-hidden="true"></i>All (17)</button>
+                    <button type="button" aria-pressed="true" data-project-filter="all"><i data-lucide="layout-grid" aria-hidden="true"></i>All (18)</button>
                     <button type="button" aria-pressed="false" data-project-filter="ai"><i data-lucide="shield-check" aria-hidden="true"></i>AI &amp; Security</button>
                     <button type="button" aria-pressed="false" data-project-filter="web"><i data-lucide="code-xml" aria-hidden="true"></i>Full-Stack Web</button>
                     <button type="button" aria-pressed="false" data-project-filter="crm"><i data-lucide="layers" aria-hidden="true"></i>CRM &amp; Automation</button>
                     <button type="button" aria-pressed="false" data-project-filter="apps"><i data-lucide="monitor" aria-hidden="true"></i>Desktop &amp; Apps</button>
                 </div>
                 <div class="work-grid" id="work-grid">
+                    <article class="work-card" data-category="crm web">
+                        <div class="work-art">
+                            <div class="work-screen"><img src="assets/images/projects/lunora_dashboard.jpg" alt="Lunora CRM Executive Multi-Channel Sales Dashboard (Synthetic Demo Data)"></div>
+                            <span class="work-scenery" aria-hidden="true"><span class="kitten sitting"></span></span>
+                        </div>
+                        <div class="work-copy">
+                            <span class="work-badge">Featured Full-Stack Project &bull; Academic &amp; Portfolio Showcase</span>
+                            <h3>Lunora CRM &mdash; Full-Stack CRM &amp; Sales Analytics System</h3>
+                            <p>Full-stack Customer Relationship Management &amp; multi-channel sales analytics system built for Lunora Beauty Sdn. Bhd. (fictional demo brand) with 100% synthetic data (500 customers, 1,000 orders, 12 campaigns) and offline mock integrations.</p>
+                            <div class="work-tags"><span>PHP 8.3 (PDO)</span><span>MySQL 8.4</span><span>HTML5</span><span>CSS3</span><span>Bootstrap 5.3</span><span>JavaScript</span><span>Chart.js</span></div>
+                            <button type="button" aria-haspopup="dialog" aria-controls="modal-lunora-crm" aria-label="View case study: Lunora CRM Full-Stack Customer Relationship Management and Sales Analytics System"><span>View Case Study</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button>
+                        </div>
+                    </article>
                     <article class="work-card" data-category="crm">
                         <div class="work-art">
                             <div class="work-screen"><img src="assets/images/projects/addar_crm_dashboard.png" alt="Enterprise CRM Operations &amp; Sales Analytics Dashboard (Demo Data)"></div>
@@ -729,6 +742,74 @@
                 <span class="work-paws" aria-hidden="true"><i data-lucide="paw-print"></i><i data-lucide="paw-print"></i></span>
             </div>
         <!-- Modals for Projects -->
+        <!-- Lunora CRM Case Study Modal -->
+        <dialog class="work-dialog work-dialog-case" id="modal-lunora-crm" aria-labelledby="modal-lunora-crm-title">
+            <form method="dialog"><button aria-label="Close project details" autofocus><i data-lucide="x"></i></button></form>
+            <span class="work-dialog-eyebrow">&#10022; Featured Full-Stack Project &bull; Academic &amp; Portfolio Showcase</span>
+            <h2 id="modal-lunora-crm-title">Lunora CRM &mdash; Full-Stack Customer Relationship Management &amp; Sales Analytics System</h2>
+            <p>End-to-end Customer Relationship Management, multi-channel sales analytics, automated follow-up SOP, and rate-limited WhatsApp workflow platform engineered for a fictional beauty &amp; cosmetics brand (<strong>Lunora Beauty Sdn. Bhd.</strong>).</p>
+            <div class="work-details">
+                <div class="work-context-note">
+                    <i data-lucide="database" aria-hidden="true"></i>
+                    <span><strong>100% Synthetic Demo Dataset:</strong> 500 customers, 1,000 orders, and 12 campaigns powered by offline mock integrations &mdash; zero real company names or confidential data.</span>
+                </div>
+
+                <div class="ui-gallery" aria-label="Lunora CRM Case Study UI Screenshots">
+                    <div class="ui-stage">
+                        <div class="ui-slide active" data-caption="1 / 7 &mdash; Dashboard Utama: Multi-Channel Sales (Store, TikTok Shop, Shopee), ROAS &amp; Cost Breakdown"><img src="assets/images/projects/lunora_dashboard.jpg" alt="Lunora CRM Dashboard Utama"></div>
+                        <div class="ui-slide" data-caption="2 / 7 &mdash; Customer Analytics &amp; Directory: 500 Customers, Repeat Rate, Average LTV &amp; Tier Progression (NB–VGM)"><img src="assets/images/projects/lunora_customers.jpg" alt="Lunora CRM Customer Analytics and Directory" loading="lazy"></div>
+                        <div class="ui-slide" data-caption="3 / 7 &mdash; Campaign &amp; Blasting Analytics: Conversion Funnel, 12 Campaigns &amp; ROI Tracking"><img src="assets/images/projects/lunora_campaigns.jpg" alt="Lunora CRM Campaign and Blasting Analytics" loading="lazy"></div>
+                        <div class="ui-slide" data-caption="4 / 7 &mdash; Manual Follow-Up Workflow: Rate-Limited WhatsApp Console (Safe Cooldown &amp; 1-Click Send)"><img src="assets/images/projects/lunora_manual_wa.jpg" alt="Lunora CRM Manual Follow-Up WhatsApp Workflow" loading="lazy"></div>
+                        <div class="ui-slide" data-caption="5 / 7 &mdash; Automated Follow-Up SOP Queue: Product Usage Cycles, Role-Based Queues &amp; Kanban/Table View"><img src="assets/images/projects/lunora_followup_sop.jpg" alt="Lunora CRM Automated Follow-Up SOP Queue" loading="lazy"></div>
+                        <div class="ui-slide" data-caption="6 / 7 &mdash; Post-Blasting Follow-Up Tracker: Read/Reply Status Filtering &amp; Agent PIC Assignment"><img src="assets/images/projects/lunora_post_blast_fu.jpg" alt="Lunora CRM Post-Blasting Follow-Up" loading="lazy"></div>
+                        <div class="ui-slide" data-caption="7 / 7 &mdash; Manual Campaign Builder: Rotatable Spintax Templates, Live Preview &amp; Auto DND/Duplicate Exclusion"><img src="assets/images/projects/lunora_create_blast.jpg" alt="Lunora CRM Manual Blasting Builder" loading="lazy"></div>
+                        <button class="ui-nav-btn ui-prev" type="button" aria-label="Previous screen"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="ui-nav-btn ui-next" type="button" aria-label="Next screen"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="ui-meta-bar">
+                        <span class="ui-caption">1 / 7 &mdash; Dashboard Utama: Multi-Channel Sales (Store, TikTok Shop, Shopee), ROAS &amp; Cost Breakdown</span>
+                        <span class="ui-counter">1 / 7</span>
+                    </div>
+                    <div class="ui-thumbs">
+                        <button class="ui-thumb active" type="button" aria-label="Dashboard Utama"><img src="assets/images/projects/lunora_dashboard.jpg" alt="Dashboard Utama thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Customer Analytics &amp; Directory"><img src="assets/images/projects/lunora_customers.jpg" alt="Customer Analytics thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Campaign &amp; Blasting Analytics"><img src="assets/images/projects/lunora_campaigns.jpg" alt="Campaign Analytics thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Manual Follow-Up Workflow"><img src="assets/images/projects/lunora_manual_wa.jpg" alt="Manual Follow-Up thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Automated Follow-Up SOP"><img src="assets/images/projects/lunora_followup_sop.jpg" alt="Follow-Up SOP thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Post-Blasting Follow-Up"><img src="assets/images/projects/lunora_post_blast_fu.jpg" alt="Post-Blasting thumbnail"></button>
+                        <button class="ui-thumb" type="button" aria-label="Manual Campaign Builder"><img src="assets/images/projects/lunora_create_blast.jpg" alt="Campaign Builder thumbnail"></button>
+                    </div>
+                </div>
+
+                <div class="modal-grid">
+                    <div class="modal-col">
+                        <h3>Core Modules &amp; Key Features</h3>
+                        <ul class="work-feature-list">
+                            <li><strong>Executive &amp; Multi-Channel Sales Dashboard:</strong> Real-time sales analytics across Store, TikTok Shop, Shopee, and LIVE channels with ROAS &amp; cost breakdown.</li>
+                            <li><strong>Customer 360&deg; &amp; Loyalty Membership:</strong> Automated tier progression (NB, FTB, VFC, VSM, VGM), repeat purchase analytics, average LTV, duplicate merging, and CSV export.</li>
+                            <li><strong>Automated Follow-Up SOP &amp; Churn Alerts:</strong> Post-purchase follow-up scheduling based on product usage cycles, role-based agent queues, DND/contact preferences, and &gt;60-day churn alerts.</li>
+                        </ul>
+                    </div>
+                    <div class="modal-col">
+                        <h3>Workflows, Finance &amp; Security</h3>
+                        <ul class="work-feature-list">
+                            <li><strong>Rate-Limited Manual WhatsApp Follow-Up:</strong> Replaced messy Google Sheets with manager-assigned batches, customizable/rotatable copywriting templates, 1-click copy &amp; send, and human-paced cooldown throttling (2 sends per 10 minutes) to comply with Meta rate limits.</li>
+                            <li><strong>Campaign ROI, Finance P&amp;L &amp; Security:</strong> Blasting conversion funnel, COD Return-to-Sender (RTS) risk monitoring, income/expense tracking, Role-Based Access Control (7 roles), CSRF protection, and audit logs.</li>
+                        </ul>
+                        <h3 class="mt-4">Tech Stack</h3>
+                        <div class="tech-tags">
+                            <span>PHP 8.3 (PDO)</span> <span>MySQL 8.4</span> <span>HTML5</span> <span>CSS3</span> <span>Bootstrap 5.3</span> <span>JavaScript</span> <span>Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-privacy-note" role="note">
+                    <i data-lucide="lock" aria-hidden="true"></i>
+                    <p>Full source code is kept private to respect project IP &mdash; available for live demo walkthrough upon request.</p>
+                </div>
+            </div>
+        </dialog>
+
         <!-- Parcel Modal -->
         <dialog class="work-dialog" id="modal-parcel" aria-labelledby="modal-parcel-title">
             <form method="dialog"><button aria-label="Close project details" autofocus><i data-lucide="x"></i></button></form>
